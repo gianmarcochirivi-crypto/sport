@@ -53,3 +53,6 @@ Selezione ed eventi hanno sfondi originali CSS leggeri dedicati a ogni sport (ca
 - Calendario prenotazioni giornaliero/settimanale/mensile, fasce orarie, conferma, modifica/cancellazione, Le mie prenotazioni future/storico.
 - Admin demo disponibilità: giorni/orari apertura, durata fascia, blocco date/fasce, tutte le prenotazioni.
 - Anti doppia prenotazione demo transazionale in localStorage: rilettura dati prima del salvataggio e blocco sovrapposizioni stesso campo. Non è ancora database condiviso tra telefoni: backend vero Firebase/server da approvare con costi prima.
+
+## Anteprima nuovi stili (2026-12-18)
+Pagina `stili.html` con 3 varianti premium da provare sulla stessa app: Nero Premium (`?style=nero`), Bianco Minimal (`?style=chiaro`), Blu Notte (`?style=blu`). Selettore stile anche in alto nell'app; la scelta resta salvata in quel browser, `?style=attuale` torna allo stile corrente. Cambia solo l'aspetto, nessuna funzione modificata.

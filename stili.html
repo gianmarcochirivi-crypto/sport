@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sport — Anteprima nuovi stili</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#eef1f4;color:#111827}
+header{background:linear-gradient(135deg,#0b1220,#123332 58%,#0f766e);color:#fff;padding:34px 18px}
+header h1{margin:0;font-size:clamp(28px,5vw,42px);letter-spacing:-.03em}header p{color:#d7e3e1;max-width:760px;line-height:1.55}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 44px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #dde3ea;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(15,23,42,.07)}
+.card h2{margin:14px 0 6px;letter-spacing:-.02em}.muted{color:#5b6472;line-height:1.55}
+.phone{border-radius:26px;padding:14px;min-height:430px;overflow:hidden;border:1px solid rgba(0,0,0,.12)}
+.phone h3{margin:4px 0 2px;font-size:24px;letter-spacing:-.02em}.phone .sub{font-size:13px;opacity:.8;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.chip{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{border-radius:16px;padding:14px;min-height:104px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.tile small{font-weight:600;opacity:.92}
+.rowcard{margin-top:12px;border-radius:16px;padding:14px}.rowcard b{display:block}.rowcard span{font-size:13px;opacity:.75}
+.btn{display:block;text-align:center;margin-top:12px;padding:12px;border-radius:12px;font-weight:800;text-decoration:none}
+.try{display:block;text-align:center;margin-top:14px;padding:13px;border-radius:12px;background:#0f766e;color:#fff;font-weight:800;text-decoration:none}
+.try:hover{background:#115e59}ul{padding-left:19px;line-height:1.6;color:#374151}
+.back{color:#fff;font-weight:700}
+/* Nero Premium */
+.nero{background:#0a0a0b;color:#f5f5f4}.nero .chip{border-color:#3f3f46;color:#e7f9c8}.nero .chip.on{background:#a3e635;color:#111827;border-color:#a3e635}
+.nero .rowcard{background:#141416;border:1px solid #2a2a2e}.nero .btn{background:#a3e635;color:#111827}
+/* Bianco Minimal */
+.chiaro{background:#fafafa;color:#171717}.chiaro .chip{border-color:#d4d4d4}.chiaro .chip.on{background:#171717;color:#fff}
+.chiaro .rowcard{background:#fff;border:1px solid #e7e7e7}.chiaro .btn{background:#171717;color:#fff;border-radius:999px}
+/* Blu Notte */
+.blu{background:linear-gradient(180deg,#071633,#0b2a66);color:#fff}.blu .chip{border-color:rgba(255,255,255,.45);color:#bfdbfe}.blu .chip.on{background:#38bdf8;color:#04102a;border-color:#38bdf8}
+.blu .rowcard{background:#fff;color:#0f1e3d}.blu .btn{background:#0369a1;color:#fff}
+.t1{background:linear-gradient(160deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),repeating-linear-gradient(90deg,#159947 0 34px,#0f7f3a 34px 68px)}
+.t2{background:linear-gradient(160deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),linear-gradient(135deg,#087f8c,#0b4f6c)}
+.t3{background:linear-gradient(160deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),repeating-linear-gradient(90deg,#c96a2b 0 30px,#b95d22 30px 60px)}
+.t4{background:linear-gradient(160deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),linear-gradient(135deg,#175cd3,#00a6a6)}
+.note{background:#fffbeb;border:1px solid #e7c66a;border-radius:16px;padding:16px;margin-top:18px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<h1>Nuovi stili per Sport</h1>
+<p>Tre varianti premium da provare sulla stessa app, con le stesse funzioni: cambia solo l'aspetto. Tocca “Prova questo stile”, naviga tra sport, eventi e calendario, poi dimmi quale preferisci.</p>
+<p><a class="back" href="index.html?style=attuale">← Torna all'app con lo stile attuale</a></p>
+</header>
+<main>
+<div class="grid">
+
+<section class="card">
+<div class="phone nero" aria-label="Anteprima stile Nero Premium">
+<h3>Sport</h3><p class="sub">Organizza partite, l'organizzatore accetta le richieste.</p>
+<div class="chips"><span class="chip on">Nero Premium</span><span class="chip">Bianco</span><span class="chip">Blu</span></div>
+<div class="tiles"><div class="tile t1">Calcio a 5<small>3 partite · 8 posti</small></div><div class="tile t2">Padel<small>2 partite · 3 posti</small></div><div class="tile t3">Basket<small>1 partita · 4 posti</small></div><div class="tile t4">Pallavolo<small>2 partite · 6 posti</small></div></div>
+<div class="rowcard"><b>Partita del giovedì sera</b><span>Triggiano · 19:00 · 7/10 posti</span><a class="btn" href="index.html?style=nero">Partecipa</a></div>
+</div>
+<h2>1. Nero Premium</h2>
+<p class="muted">Grafite quasi nero, accento lime, schede scure. Aspetto da app sportiva professionale, ottimo la sera e sui telefoni OLED.</p>
+<ul><li>Più carattere e identità</li><li>Contrasto forte, pulsanti evidenti</li><li>Ideale se vuoi un marchio riconoscibile</li></ul>
+<a class="try" href="index.html?style=nero">Prova Nero Premium</a>
+</section>
+
+<section class="card">
+<div class="phone chiaro" aria-label="Anteprima stile Bianco Minimal">
+<h3>Sport</h3><p class="sub">Organizza partite, l'organizzatore accetta le richieste.</p>
+<div class="chips"><span class="chip">Nero</span><span class="chip on">Bianco Minimal</span><span class="chip">Blu</span></div>
+<div class="tiles"><div class="tile t1">Calcio a 5<small>3 partite · 8 posti</small></div><div class="tile t2">Padel<small>2 partite · 3 posti</small></div><div class="tile t3">Basket<small>1 partita · 4 posti</small></div><div class="tile t4">Pallavolo<small>2 partite · 6 posti</small></div></div>
+<div class="rowcard"><b>Partita del giovedì sera</b><span>Triggiano · 19:00 · 7/10 posti</span><a class="btn" href="index.html?style=chiaro">Partecipa</a></div>
+</div>
+<h2>2. Bianco Minimal</h2>
+<p class="muted">Bianco pulito, nero per testi e pulsanti, bordi sottili. Il più semplice e leggibile, adatto a tutti, anche a chi non è pratico.</p>
+<ul><li>Massima leggibilità di giorno</li><li>Aspetto pulito tipo app bancaria</li><li>Le foto/sfondi degli sport risaltano</li></ul>
+<a class="try" href="index.html?style=chiaro">Prova Bianco Minimal</a>
+</section>
+
+<section class="card">
+<div class="phone blu" aria-label="Anteprima stile Blu Notte">
+<h3>Sport</h3><p class="sub">Organizza partite, l'organizzatore accetta le richieste.</p>
+<div class="chips"><span class="chip">Nero</span><span class="chip">Bianco</span><span class="chip on">Blu Notte</span></div>
+<div class="tiles"><div class="tile t1">Calcio a 5<small>3 partite · 8 posti</small></div><div class="tile t2">Padel<small>2 partite · 3 posti</small></div><div class="tile t3">Basket<small>1 partita · 4 posti</small></div><div class="tile t4">Pallavolo<small>2 partite · 6 posti</small></div></div>
+<div class="rowcard"><b>Partita del giovedì sera</b><span>Triggiano · 19:00 · 7/10 posti</span><a class="btn" href="index.html?style=blu">Partecipa</a></div>
+</div>
+<h2>3. Blu Notte</h2>
+<p class="muted">Blu profondo con accento azzurro, schede chiare. Professionale e affidabile, via di mezzo tra nero e bianco.</p>
+<ul><li>Trasmette fiducia, come le app sportive</li><li>Buon equilibrio giorno/sera</li><li>Si abbina bene a sponsor e centri</li></ul>
+<a class="try" href="index.html?style=blu">Prova Blu Notte</a>
+</section>
+
+</div>
+<div class="note"><strong>Come funziona la prova:</strong> lo stile scelto resta salvato in quel telefono finché non ne scegli un altro dal menu “Stile” in alto nell'app. Nessuna funzione cambia: selezione sport, eventi, richieste, calendario prenotazioni, punteggio e sponsor restano identici. Dimmi il numero dello stile che preferisci e lo rendo quello definitivo per tutti.</div>
+</main>
+</body>
+</html>

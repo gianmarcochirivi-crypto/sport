@@ -73,10 +73,79 @@ input,select,textarea{border-radius:12px;border-color:#cbd5e1;padding:12px}input
 .weekGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.weekDay{border:1px solid #d9dee6;border-radius:14px;padding:12px;background:#fbfcfd}
 @media(max-width:640px){.calGrid{grid-template-columns:repeat(7,minmax(42px,1fr));gap:5px}.calDay{min-height:68px;padding:7px;font-size:13px}.card{padding:16px}header{padding:26px 16px}}
 @media(min-width:641px) and (max-width:1024px){.sportGrid{grid-template-columns:repeat(3,1fr)}}
+
+/* Anteprima nuovi stili premium selezionabili (?style=nero|chiaro|blu) */
+.styleSwitch{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.styleSwitch span{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.styleSwitch a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(255,255,255,.10)}
+.styleSwitch a:hover{background:rgba(255,255,255,.22)}
+.styleSwitch a[aria-current="true"]{background:#fff;color:#0b1220;border-color:#fff}
+/* 1 Nero Premium */
+html[data-style="nero"] body{background:#0a0a0b;color:#f5f5f4}
+html[data-style="nero"] header{background:linear-gradient(135deg,#000,#171717 60%,#262626);border-bottom:2px solid #a3e635}
+html[data-style="nero"] header p{color:#d4d4d8}
+html[data-style="nero"] .card{background:#141416;border-color:#2a2a2e;color:#f5f5f4;box-shadow:0 14px 34px rgba(0,0,0,.45);border-radius:14px}
+html[data-style="nero"] .muted,html[data-style="nero"] .calDay small{color:#a1a1aa}
+html[data-style="nero"] button{background:#a3e635;color:#111827;border-radius:10px}html[data-style="nero"] button:hover{background:#bef264}
+html[data-style="nero"] button.secondary{background:#26262a;color:#e7f9c8}html[data-style="nero"] button.danger{background:#3a1717;color:#fca5a5}
+html[data-style="nero"] input,html[data-style="nero"] select,html[data-style="nero"] textarea{background:#1c1c1f;color:#f5f5f4;border-color:#3f3f46}
+html[data-style="nero"] input:focus,html[data-style="nero"] select:focus,html[data-style="nero"] textarea:focus{outline-color:rgba(163,230,53,.35);border-color:#a3e635}
+html[data-style="nero"] .badge{background:#26330f;color:#bef264}html[data-style="nero"] .pill{background:#26262a;color:#f5f5f4}
+html[data-style="nero"] .notice{background:#2a2410;border-color:#715f16;color:#fde68a}html[data-style="nero"] .guide{background:#17202b;border-color:#2b3a4d;color:#dbeafe}
+html[data-style="nero"] .sponsor{background:#211d0d;border-color:#715f16}html[data-style="nero"] .sponsoredCentre{background:#211d0d}
+html[data-style="nero"] .req,html[data-style="nero"] .match,html[data-style="nero"] .weekDay{border-color:#2a2a2e}
+html[data-style="nero"] .weekDay,html[data-style="nero"] .chat,html[data-style="nero"] .notif{background:#1a1a1d}
+html[data-style="nero"] .notif{border-left-color:#a3e635}html[data-style="nero"] .notif.unread{background:#202812}
+html[data-style="nero"] .calDay{background:#1c1c1f;color:#f5f5f4;border-color:#333338}html[data-style="nero"] .calDay:hover{background:#26330f}
+html[data-style="nero"] .calDay.unavailable{background:#111113}html[data-style="nero"] .calDay.selected{background:#26330f;box-shadow:0 0 0 3px rgba(163,230,53,.5)}
+html[data-style="nero"] .slotBtn{background:#26262a;color:#e7f9c8}html[data-style="nero"] .slotBtn.selected{background:#a3e635;color:#111827}
+html[data-style="nero"] .spots,html[data-style="nero"] .score{color:#bef264}
+html[data-style="nero"] .sportBtn{border-radius:14px}
+/* 2 Bianco Minimal */
+html[data-style="chiaro"] body{background:#fafafa;color:#171717}
+html[data-style="chiaro"] header{background:#fff;color:#171717;border-bottom:1px solid #e5e5e5;padding:30px 18px}
+html[data-style="chiaro"] header p{color:#525252}
+html[data-style="chiaro"] .styleSwitch a{color:#171717;border-color:#d4d4d4;background:#fff}
+html[data-style="chiaro"] .styleSwitch a[aria-current="true"]{background:#171717;color:#fff;border-color:#171717}
+html[data-style="chiaro"] .card{background:#fff;border-color:#e7e7e7;border-radius:20px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+html[data-style="chiaro"] button{background:#171717;border-radius:999px}html[data-style="chiaro"] button:hover{background:#000}
+html[data-style="chiaro"] button.secondary{background:#f4f4f5;color:#171717}html[data-style="chiaro"] button.danger{background:#fef2f2}
+html[data-style="chiaro"] input,html[data-style="chiaro"] select,html[data-style="chiaro"] textarea{border-color:#dcdcdc;border-radius:14px;background:#fff}
+html[data-style="chiaro"] input:focus,html[data-style="chiaro"] select:focus,html[data-style="chiaro"] textarea:focus{outline-color:rgba(23,23,23,.14);border-color:#171717}
+html[data-style="chiaro"] .badge{background:#f4f4f5;color:#262626}html[data-style="chiaro"] .pill{background:#f4f4f5}
+html[data-style="chiaro"] .sportBtn{border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+html[data-style="chiaro"] .slotBtn{background:#f4f4f5;color:#171717}html[data-style="chiaro"] .slotBtn.selected{background:#171717;color:#fff}
+html[data-style="chiaro"] .calDay{border-radius:14px}html[data-style="chiaro"] .calDay.selected{background:#f4f4f5;box-shadow:0 0 0 2px #171717}
+html[data-style="chiaro"] .spots,html[data-style="chiaro"] .score{color:#171717}
+/* 3 Blu Notte */
+html[data-style="blu"] body{background:linear-gradient(180deg,#071633,#0b1f45 380px,#eaf1ff);color:#0f1e3d}
+html[data-style="blu"] header{background:linear-gradient(135deg,#04102a,#0a2a66 58%,#0369a1);border-bottom:2px solid #38bdf8}
+html[data-style="blu"] header p{color:#bfdbfe}
+html[data-style="blu"] .card{border-radius:16px;border-color:#c7d7f5;box-shadow:0 12px 30px rgba(4,16,42,.14)}
+html[data-style="blu"] button{background:#0369a1}html[data-style="blu"] button:hover{background:#075985}
+html[data-style="blu"] button.secondary{background:#e0f2fe;color:#075985}
+html[data-style="blu"] input:focus,html[data-style="blu"] select:focus,html[data-style="blu"] textarea:focus{outline-color:rgba(56,189,248,.35);border-color:#0369a1}
+html[data-style="blu"] .badge{background:#e0f2fe;color:#075985}html[data-style="blu"] .pill{background:#e0f2fe}
+html[data-style="blu"] .guide{background:#eaf4ff;border-color:#93c5fd}
+html[data-style="blu"] .slotBtn{background:#e0f2fe;color:#075985}html[data-style="blu"] .slotBtn.selected{background:#0369a1;color:#fff}
+html[data-style="blu"] .calDay.selected{background:#e0f2fe;box-shadow:0 0 0 3px rgba(3,105,161,.4)}
+html[data-style="blu"] .spots,html[data-style="blu"] .score{color:#0369a1}
+html[data-style="blu"] .sportBtn{border-radius:16px}
+
 </style>
+<script>
+(function(){try{var q=new URLSearchParams(location.search).get("style");
+var ok=["nero","chiaro","blu"];var v=ok.indexOf(q)>=0?q:(localStorage.getItem("sport-style")||"");
+if(ok.indexOf(v)>=0){document.documentElement.dataset.style=v;localStorage.setItem("sport-style",v);}
+else if(q==="attuale"){localStorage.removeItem("sport-style");}
+document.addEventListener("DOMContentLoaded",function(){
+document.querySelectorAll(".styleSwitch a[data-style-link]").forEach(function(a){
+if(a.dataset.styleLink===(document.documentElement.dataset.style||"attuale"))a.setAttribute("aria-current","true");});});
+}catch(e){}})();
+</script>
 </head>
 <body>
-<header><h1>Sport</h1><p>Organizza partite di qualsiasi sport: l'organizzatore decide i posti e accetta le richieste.</p></header>
+<header><h1>Sport</h1><p>Organizza partite di qualsiasi sport: l'organizzatore decide i posti e accetta le richieste.</p><nav class="styleSwitch" aria-label="Anteprima stili"><span>Stile</span><a data-style-link="attuale" href="?style=attuale">Attuale</a><a data-style-link="nero" href="?style=nero">Nero Premium</a><a data-style-link="chiaro" href="?style=chiaro">Bianco Minimal</a><a data-style-link="blu" href="?style=blu">Blu Notte</a><a href="stili.html">Confronta gli stili</a></nav></header>
 <main>
 <div class="card topSport" id="sportTop">
 <h2>Scegli lo sport</h2>
