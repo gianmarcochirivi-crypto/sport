@@ -34,13 +34,13 @@ select.smallSel{width:auto;padding:6px}.chat{background:#f7fbf7;border:1px solid
 <body>
 <header><h1>⚽ Sport</h1><p>Organizza partite di qualsiasi sport: l'organizzatore decide i posti e accetta le richieste.</p></header>
 <main>
-<div class="notice"><strong>Demo con soli dati di prova.</strong> I dati restano solo in questo browser (localStorage), con login solo dimostrativo. Non inserire dati reali.</div>
-<div id="msg" role="status"></div>
 <div class="card topSport" id="sportTop">
 <h2>🏅 Scegli lo sport</h2>
-<p class="muted">Prima cosa: scegli lo sport. Partite e richieste sono divise per sport.</p>
+<p class="muted">Prima cosa: scegli lo sport. Solo dopo la scelta si aprono disponibilità, partite, richieste e creazione evento di quello sport.</p>
 <div id="sportHub" class="sportGrid"></div>
 </div>
+<div class="notice"><strong>Demo con soli dati di prova.</strong> I dati restano solo in questo browser (localStorage), con login solo dimostrativo. Non inserire dati reali.</div>
+<div id="msg" role="status"></div>
 <div class="guide" id="guide"><strong>Cosa faccio adesso?</strong> <span id="guideText"></span></div>
 <div class="card" id="authCard">
 <h2>👤 Account demo</h2>
@@ -55,11 +55,11 @@ select.smallSel{width:auto;padding:6px}.chat{background:#f7fbf7;border:1px solid
 </div>
 <div id="userBox" class="hidden"><p id="userInfo"></p><p id="myScore"></p><div class="actions"><button id="logoutBtn" type="button" class="secondary">Esci</button><button id="exportBtn" type="button" class="secondary">Esporta i miei dati demo</button><button id="deleteAccountBtn" type="button" class="danger">Cancella account demo</button></div></div>
 </div>
-<div class="card"><h2>🔔 Notifiche in-app <span id="notifCount" class="badge"></span></h2><div id="notifications"><p class="muted">Accedi per vedere le notifiche.</p></div><div class="actions"><button id="readNotifBtn" type="button" class="secondary small">Segna tutte lette</button></div></div>
-<div class="card"><h2>📋 Le mie partite</h2><div id="myMatches"><p class="muted">Accedi per vedere partite create e richieste inviate.</p></div></div>
+<div class="card hidden" id="notificationsCard"><h2>🔔 Notifiche in-app <span id="notifCount" class="badge"></span></h2><div id="notifications"><p class="muted">Accedi per vedere le notifiche.</p></div><div class="actions"><button id="readNotifBtn" type="button" class="secondary small">Segna tutte lette</button></div></div>
+<div class="card hidden" id="myMatchesCard"><h2>📋 Le mie partite</h2><div id="myMatches"><p class="muted">Accedi per vedere partite create e richieste inviate.</p></div></div>
 <div class="card"><h2>🛡️ Moderazione e blocchi</h2><div id="moderation"><p class="muted">Accedi per segnalazioni e utenti bloccati.</p></div></div>
 
-<div class="grid">
+<div class="grid hidden" id="eventArea">
 <section>
 <div class="card">
 <h2>➕ Crea una partita</h2>
@@ -186,10 +186,14 @@ function renderSportHub(){
   <span class="icon">${SPORT_ICONS[sp]||"🏅"}</span><span class="name">${esc(sp)}</span>
   <span class="counts">${ms.length} ${ms.length===1?"partita":"partite"} · ${free} posti liberi · ${pend} richieste in attesa</span></button>`}).join("");
  document.querySelectorAll("[data-sport]").forEach(b=>b.onclick=()=>selectSport(b.dataset.sport));
+ const open=!!selectedSport;
+ $("eventArea").classList.toggle("hidden",!open);
+ $("myMatchesCard").classList.toggle("hidden",!open);
+ $("notificationsCard").classList.toggle("hidden",!open);
 }
 function selectSport(sp){selectedSport=sp;
  if([...$("sport").options].some(o=>o.value===sp||o.text===sp)){$("sport").value=sp;fillCentres()}
- const first=state.matches.find(m=>visible(m)&&m.sport===sp);if(first)selectedId=first.id;render()}
+ const first=state.matches.find(m=>visible(m)&&m.sport===sp);if(first)selectedId=first.id;render();const ea=$("eventArea");if(ea&&ea.scrollIntoView)ea.scrollIntoView({behavior:"smooth",block:"start"})}
 function renderAuth(){const u=me();
  $("authBox").classList.toggle("hidden",!!u);$("userBox").classList.toggle("hidden",!u);
  if(u){$("userInfo").innerHTML=`Accesso demo come <strong>${esc(u.name)}</strong> (${esc(u.email)}) · ruolo: <strong>${esc(u.role)}</strong>`;
@@ -207,8 +211,8 @@ function chatHtml(m){const u=me();const can=u&&(m.organizerEmail===u.email||m.re
  ${(m.chat||[]).map(c=>`<p><strong>${esc(c.name)}:</strong> ${esc(c.text)}</p>`).join("")||"<p class='muted'>Nessun messaggio.</p>"}
  <div class="row"><input id="chat-${m.id}" placeholder="Scrivi agli accettati"><button type="button" class="small secondary" data-chat="${m.id}">Invia in chat</button></div></div>`}
 function renderMy(){const u=me();if(!u){$("myMatches").innerHTML="<p class='muted'>Accedi per vedere partite create e richieste inviate.</p>";return}
- const created=state.matches.filter(m=>m.organizerEmail===u.email);
- const mine=[];state.matches.forEach(m=>m.requests.filter(r=>r.email===u.email).forEach(r=>mine.push({m,r})));
+ const created=state.matches.filter(m=>m.organizerEmail===u.email&&m.sport===selectedSport);
+ const mine=[];state.matches.filter(m=>m.sport===selectedSport).forEach(m=>m.requests.filter(r=>r.email===u.email).forEach(r=>mine.push({m,r})));
  $("myMatches").innerHTML=`<h3>Partite create da me (${created.length})</h3>`+(created.length?created.map(m=>`<div class="req"><strong>${esc(m.sport)} — ${esc(m.title)}</strong> <span class="badge">${esc(m.status)}</span><br><span class="muted">${esc(whenText(m))} · ${accepted(m).length}/${m.max} accettati · quota €${esc(m.quota||0)}</span>
  <div class="actions">${m.status==="bozza"?`<button class="small" data-publish="${m.id}">Pubblica</button>`:""}
  ${m.status!=="annullata"&&m.status!=="giocata"?`<button class="small secondary" data-played="${m.id}">Segna giocata</button><button class="small danger" data-cancelmatch="${m.id}">Annulla partita</button>`:""}
@@ -264,7 +268,7 @@ function renderOrganizer(){const u=me();
  $("organizerTitle").textContent=selectedSport?("🧑‍⚖️ Pannello organizzatore — "+selectedSport):"🧑‍⚖️ Pannello organizzatore";
  $("orgWho").textContent=u?("Stai gestendo solo le tue partite, "+u.name+"."):"Accedi demo: vedrai solo le partite create da te.";
  if(!u){$("organizer").innerHTML="<p class='muted'>Accedi per gestire le tue partite e richieste.</p>";return}
- const mine=state.matches.filter(m=>m.organizerEmail===u.email&&(!selectedSport||m.sport===selectedSport));
+ const mine=state.matches.filter(m=>m.organizerEmail===u.email&&m.sport===selectedSport);
  $("organizer").innerHTML=mine.length?mine.map(m=>{
   const pend=m.requests.filter(r=>r.status==="in attesa"||r.status==="lista d'attesa");
   return `<div class="match"><h3>${esc(m.sport)} — ${esc(m.title)}</h3>
