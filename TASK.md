@@ -84,3 +84,11 @@ Obiettivo: aiutare l'organizzatore a decidere chi accettare e ridurre no-show/co
 - **Conseguenze su accettazione:** punteggio aiuta l'organizzatore ma non accetta/rifiuta automaticamente: resta lui a decidere numero massimo e richieste. Possibili soglie approvate da Gianmarco: avviso «2 no-show recenti», priorità lista attesa a chi è affidabile, richiesta conferma extra, esclusione temporanea solo dopo fatti ripetuti e possibilità di replica.
 - **Recensioni organizzatore:** anche partecipanti possono valutare organizzazione, puntualità, luogo/campo e correttezza, con stesse regole anti-abuso e visibilità sintetica.
 - **Privacy:** punteggi sono dati personali: informativa, consenso, cancellazione account, esportazione, conservazione limitata, niente punteggi reali in repository pubblica/esempi.
+
+## Incarico approvato a Muse — 2026-12-18
+Gianmarco ha approvato di avviare le modifiche dimostrative che non comportano spese o servizi esterni. Muse implementi il seguente primo blocco in `index.html`, usando solo dati fittizi:
+1. Registrazione e login esclusivamente dimostrativi in `localStorage`, con avviso evidente che non è sicurezza reale e divieto di usare password vere.
+2. Precompilazione del nome partecipante nelle richieste e pagina «Le mie partite» con partite create e richieste inviate e relativo stato.
+3. Pannello organizzatore limitato alle partite create dall'utente demo corrente; solo l'organizzatore decide accettazione/rifiuto e gestione della lista d'attesa. Nessuna entrata automatica.
+
+Usare un branch separato e draft PR secondo le regole sopra, verificare i flussi con test e dati di prova, e descrivere chiaramente i limiti del login demo. Non implementare né attivare database/server, notifiche esterne, API Maps, chat, pagamenti online o punteggi/reputazione. Prima di procedere con tali funzionalità, presentare a Gianmarco opzioni e costi aggiornati e attendere la sua scelta esplicita. Non avviare servizi o automazioni pianificate.
