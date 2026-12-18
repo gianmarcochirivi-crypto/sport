@@ -51,3 +51,9 @@ Da valutare solo con sì di Gianmarco dopo costi aggiornati verificati sui listi
 - Geocoding per coordinate precise; Routes/Distance Matrix per distanza e tempo reali.
 - Servono account Google Cloud, fatturazione attiva, chiave API limitata al dominio, quote e avvisi di spesa.
 - Alternative senza spese: link Maps pubblico (già usato), elenco centri curato a mano, OpenStreetMap.
+
+## Demo 2026-12-18
+- Sport scelto in alto prima di tutto; partite/richieste divise per sport.
+- Ospite guarda; utente demo loggato crea/chiede; organizzatore gestisce solo proprie partite, decide massimo e accetta/rifiuta, nessun automatismo dal punteggio.
+- Punteggio: solo organizzatore, dopo giocata, presenza + affidabilità/puntualità/comportamento/livello 1-5; media con numero valutazioni e avviso poche partite.
+- Notifiche solo in-app demo; moderazione base segnala/blocca; quota solo promemoria pagato/non pagato.

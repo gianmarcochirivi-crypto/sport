@@ -35,3 +35,7 @@ https://github.com/gianmarcochirivi-crypto/sport
 - Pulsante **Apri in Google Maps** su ogni partita e centro: usa il link pubblico di ricerca Google Maps, **senza API key e senza spese**.
 - La distanza è indicativa tra centri zona (coordinate approssimative), non è navigazione né tempo di viaggio.
 - Centri e indirizzi in demo sono di prova: prima dell'uso vero vanno sostituiti/verificati con centri reali.
+
+## Aggiornamento 2026-12-18 — demo completa senza server
+Selezione sport in alto alla schermata. Login/registrazione solo dimostrativi in localStorage (password non protette, non usare password vere), ruoli demo partecipante/organizzatore/moderatore, Le mie partite, pannello solo proprie partite, notifiche in-app, punteggio organizzatori dopo partita giocata, valutazione organizzatore, segnalazioni/blocchi, chat partita demo, squadre/ruoli, quota campo come promemoria (nessun pagamento online), bozza/pubblicata/annullata/giocata, calendario .ics.
+Limite: dati solo in questo browser, non condivisi tra telefoni. Login vero/dati condivisi/notifiche esterne/Maps API/pagamenti online richiedono scelta server/Firebase/Supabase con costi prima.
