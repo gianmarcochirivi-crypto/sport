@@ -31,6 +31,32 @@ ul{padding-left:20px}.req{border:1px solid var(--line);border-radius:12px;paddin
 .notif{border-left:4px solid var(--green);padding:8px 10px;margin:8px 0;background:#f7fbf7}.notif.unread{background:#e8f7ec}
 select.smallSel{width:auto;padding:6px}.chat{background:#f7fbf7;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 .score{font-weight:800;color:var(--green2)} .sponsor{border:2px dashed #e0a800;background:#fffbe8;border-radius:14px;padding:14px;margin:12px 0}.sponsor .adlabel{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a5200}.sponsor h3{margin:4px 0}.sponsoredCentre{border-left:5px solid #e0a800;background:#fffbe8;padding:10px 12px;border-radius:10px;margin:8px 0} .guide{background:#eef6ff;border:1px solid #bcd3ff;border-radius:12px;padding:12px;margin-bottom:18px}
+
+/* Grafiche originali CSS/SVG leggere per sport */
+.sportBtn{position:relative;overflow:hidden;min-height:132px;color:#fff;border:0;isolation:isolate;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.sportBtn:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--art)}
+.sportBtn:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.58) 78%)}
+.sportBtn:hover{filter:brightness(1.07);border-color:transparent}.sportBtn.selected{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--accent)}
+.sportBtn .icon{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(0,0,0,.25);margin-bottom:8px}
+.sportBtn .name{font-size:19px;text-shadow:0 2px 8px rgba(0,0,0,.55)}.sportBtn .counts{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.7)}
+#eventsHeader{position:relative;overflow:hidden;color:#fff;border:0;isolation:isolate;min-height:190px}
+#eventsHeader:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--art);background-size:cover}
+#eventsHeader:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.18))}
+#eventsHeader h2{font-size:clamp(28px,6vw,44px);text-shadow:0 3px 14px rgba(0,0,0,.6)}
+#eventsHeader .muted{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.75);max-width:720px}
+#eventsHeader button.secondary{background:rgba(255,255,255,.94);color:#102018}
+body[data-theme]{background:linear-gradient(180deg,var(--page),#f4f7f4 420px)}
+.theme-calcio-a-5{--accent:#35d07f;--page:#dff7e8;--art:radial-gradient(circle at 82% 18%,transparent 0 34px,rgba(255,255,255,.85) 35px 37px,transparent 38px),linear-gradient(90deg,transparent 49.7%,rgba(255,255,255,.8) 50%,transparent 50.3%),repeating-linear-gradient(90deg,#159947 0 54px,#0f7f3a 54px 108px)}
+.theme-calcio{--accent:#7ee787;--page:#e2f5df;--art:radial-gradient(circle at 50% 115%,transparent 0 90px,rgba(255,255,255,.9) 91px 94px,transparent 95px),repeating-linear-gradient(0deg,#0b6b35 0 42px,#095c2d 42px 84px)}
+.theme-basket{--accent:#ff8a3d;--page:#fff0e4;--art:radial-gradient(circle at 85% 30%,transparent 0 42px,rgba(255,255,255,.9) 43px 46px,transparent 47px),linear-gradient(90deg,transparent 72%,rgba(255,255,255,.85) 72.4% 73%,transparent 73.4%),repeating-linear-gradient(90deg,#c96a2b 0 46px,#b95d22 46px 92px)}
+.theme-pallavolo{--accent:#ffd23f;--page:#e8f2ff;--art:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,transparent 2px 22px),repeating-linear-gradient(0deg,rgba(255,255,255,.45) 0 2px,transparent 2px 22px),linear-gradient(135deg,#175cd3,#00a6a6)}
+.theme-tennis{--accent:#d9f99d;--page:#f7ead9;--art:linear-gradient(90deg,transparent 18%,rgba(255,255,255,.9) 18.5% 19.5%,transparent 20%,transparent 79%,rgba(255,255,255,.9) 79.5% 80.5%,transparent 81%),linear-gradient(0deg,transparent 48%,rgba(255,255,255,.75) 49% 51%,transparent 52%),linear-gradient(135deg,#c75b39,#a84328)}
+.theme-padel{--accent:#2dd4bf;--page:#ddf7f3;--art:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 2px,transparent 2px 34px),radial-gradient(circle at 80% 20%,rgba(255,255,255,.5),transparent 90px),linear-gradient(135deg,#087f8c,#0b4f6c)}
+.theme-beach-volley{--accent:#ffb703;--page:#fff4d6;--art:radial-gradient(circle at 85% 18%,#fff3b0 0 28px,transparent 29px),linear-gradient(180deg,#38b6d3 0 48%,#f4d58d 49% 100%)}
+.theme-corsa{--accent:#fb7185;--page:#ffe9ec;--art:repeating-linear-gradient(0deg,transparent 0 30px,rgba(255,255,255,.85) 30px 33px),linear-gradient(135deg,#7c2d12,#dc2626 58%,#f97316)}
+.theme-ciclismo{--accent:#38bdf8;--page:#e0f2fe;--art:linear-gradient(165deg,transparent 58%,rgba(255,255,255,.9) 59% 61%,transparent 62%),linear-gradient(180deg,#7dd3fc 0 55%,#64748b 56% 100%)}
+.theme-altro{--accent:#a78bfa;--page:#ede9fe;--art:radial-gradient(circle at 82% 20%,rgba(255,255,255,.55),transparent 80px),linear-gradient(135deg,#6d28d9,#db2777)}
+@media(max-width:520px){.sportGrid{grid-template-columns:repeat(2,1fr)}.sportBtn{min-height:122px;padding:12px}.sportBtn .name{font-size:16px}#eventsHeader{min-height:170px}}
 </style>
 </head>
 <body>
@@ -184,6 +210,7 @@ if(!Array.isArray(state.sponsors))state.sponsors=seedSponsors();
 if(!("adConsent" in state))state.adConsent=null;
 let selectedId=state.matches[0]?.id||"", selectedSport="", view="sports";
 const SPORT_ICONS={"Calcio a 5":"⚽","Calcio":"⚽","Basket":"🏀","Pallavolo":"🏐","Tennis":"🎾","Padel":"🎾","Beach volley":"🏖️","Corsa":"🏃","Ciclismo":"🚴","Altro":"🏅"};
+function sportTheme(sp){const k=(sp||"Altro").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");return "theme-"+(["calcio-a-5","calcio","basket","pallavolo","tennis","padel","beach-volley","corsa","ciclismo"].includes(k)?k:"altro")}
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
 function me(){return state.users.find(u=>u.email===state.session)||null}
 function show(text,ok=true){const m=$("msg");m.textContent=text;m.className=ok?"ok":"err";m.scrollIntoView&&m.scrollIntoView({behavior:"smooth",block:"nearest"})}
@@ -246,11 +273,12 @@ function renderSportHub(){
   const ms=state.matches.filter(m=>visible(m)&&m.sport===sp&&m.status!=="annullata");
   const free=ms.reduce((n,m)=>n+spots(m),0);
   const pend=ms.reduce((n,m)=>n+m.requests.filter(r=>r.status==="in attesa"||r.status==="lista d'attesa").length,0);
-  return `<button type="button" class="sportBtn ${sp===selectedSport?"selected":""}" data-sport="${esc(sp)}" aria-pressed="${sp===selectedSport}">
+  return `<button type="button" class="sportBtn ${sportTheme(sp)} ${sp===selectedSport?"selected":""}" data-sport="${esc(sp)}" aria-pressed="${sp===selectedSport}">
   <span class="icon">${SPORT_ICONS[sp]||"🏅"}</span><span class="name">${esc(sp)}</span>
   <span class="counts">${ms.length} ${ms.length===1?"partita":"partite"} · ${free} posti liberi · ${pend} richieste in attesa</span></button>`}).join("");
  document.querySelectorAll("[data-sport]").forEach(b=>b.onclick=()=>selectSport(b.dataset.sport));
  const inSport=view!=="sports"&&!!selectedSport;
+ $("eventsHeader").className="card "+sportTheme(selectedSport)+(inSport?"":" hidden");document.body.className=inSport?sportTheme(selectedSport):"";
  $("sportTop").classList.toggle("hidden",view!=="sports");
  $("eventsHeader").classList.toggle("hidden",!inSport);
  $("eventArea").classList.toggle("hidden",!inSport);

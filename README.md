@@ -44,3 +44,6 @@ Ordine schermata: selezione sport prima di tutto; scegliendo uno sport si apre l
 
 ## Pubblicità e sponsor (demo, 2026-12-18)
 Sistema sponsor configurabile solo dimostrativo: slot banner in home selezione sport e nella pagina eventi, sponsor locali filtrati per sport/zona (con consenso demo), centri sponsorizzati con etichetta «Centro sponsorizzato», conteggio click solo in questo browser, admin demo (moderatore@prova.it / prova123) per aggiungere/attivare/disattivare sponsor e azzerare click. Placeholder consenso privacy: senza consenso o con rifiuto si vedono solo sponsor generici. Nessuna rete pubblicitaria reale (niente AdSense), nessuno sponsor vero, nessuna spesa, nessun tracciamento esterno. Per sponsor veri servono contratti, privacy/consenso veri e approvazione di Gianmarco con costi prima.
+
+## Grafiche per sport
+Selezione ed eventi hanno sfondi originali CSS leggeri dedicati a ogni sport (campo, parquet, rete, terra, vetro padel, spiaggia, pista, strada), senza immagini esterne o asset coperti da copyright. Testo con velo scuro per leggibilità mobile.

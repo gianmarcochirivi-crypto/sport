@@ -67,3 +67,6 @@ Da valutare solo con sì di Gianmarco dopo costi aggiornati verificati sui listi
 - Centri sponsorizzati sempre etichettati «Centro sponsorizzato», mai presentati come consigliati neutrali.
 - Admin demo solo moderatore: aggiunge sponsor, attiva/disattiva, azzera click, elimina. Validazione nome/testo/link https.
 - Click contati solo in localStorage; nessun AdSense/rete reale/tracciamento/spesa. Sponsor veri = fase successiva con contratti, informativa privacy, consenso vero e costi approvati.
+
+## Grafiche per sport
+Ogni sport ha tema grafico originale CSS nella scheda di selezione e nell'intestazione eventi; sport personalizzati usano tema generico. Nessun asset esterno/copyright, leggibilità prioritaria su mobile.
