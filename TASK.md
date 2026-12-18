@@ -98,3 +98,4 @@ Fattibili senza server/spese/login vero/Firebase e implementate in index.html: s
 Residui server (da approvare con costi prima): dati condivisi tra telefoni, login vero/permessi server/privacy, notifiche push/email/WhatsApp, Google Maps API vera, pagamenti online, anti-abuso reale. Non attivare senza sì esplicito.
 
 - 2026-12-18: ordine schermata corretto su richiesta Gianmarco: sport prima di tutto/sopra creazione evento; sezioni partite/disponibilità/richieste nascoste prima della scelta e aperte solo per lo sport selezionato.
+- 2026-12-18: selezione sport apre pagina/vista eventi già creati di quello sport per vedere/partecipare, non la creazione; creazione separata con pulsante secondario, con ritorno a eventi e a selezione sport.

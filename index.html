@@ -8,7 +8,9 @@
 :root{--bg:#f4f7f4;--card:#fff;--ink:#17211a;--muted:#5d6b60;--green:#147a3d;--green2:#0d5c2d;--line:#dce5dc;--warn:#fff4d6;--bad:#b42318;--blue:#175cd3}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:linear-gradient(135deg,#0d5c2d,#1a9e4b);color:#fff;padding:28px 18px}header h1{margin:0;font-size:34px}header p{margin:6px 0 0;opacity:.92}
-main{max-width:1120px;margin:0 auto;padding:18px}.grid{display:grid;grid-template-columns:380px 1fr;gap:18px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
+main{max-width:1120px;margin:0 auto;padding:18px;display:flex;flex-direction:column}
+#sportTop{order:1}#eventsHeader{order:2}#msg{order:3}#guide{order:4}#eventArea{order:5}#authCard{order:6}#notificationsCard{order:7}#myMatchesCard{order:8}#moderationCard{order:9}.demoNotice{order:10}
+#eventArea.single{grid-template-columns:1fr}.grid{display:grid;grid-template-columns:380px 1fr;gap:18px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
 h2{margin:0 0 12px}h3{margin:14px 0 8px}label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #b9c6bb;border-radius:10px;font:inherit;background:#fff}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
@@ -36,10 +38,16 @@ select.smallSel{width:auto;padding:6px}.chat{background:#f7fbf7;border:1px solid
 <main>
 <div class="card topSport" id="sportTop">
 <h2>🏅 Scegli lo sport</h2>
-<p class="muted">Prima cosa: scegli lo sport. Solo dopo la scelta si aprono disponibilità, partite, richieste e creazione evento di quello sport.</p>
+<p class="muted">Prima cosa: scegli lo sport. Si apre la pagina degli eventi già creati di quello sport, dove puoi vedere e partecipare. La creazione è separata, dopo.</p>
 <div id="sportHub" class="sportGrid"></div>
 </div>
-<div class="notice"><strong>Demo con soli dati di prova.</strong> I dati restano solo in questo browser (localStorage), con login solo dimostrativo. Non inserire dati reali.</div>
+<div class="card hidden" id="eventsHeader">
+<div class="actions" style="margin:0 0 10px"><button type="button" class="secondary" id="backSportsBtn">← Torna alla selezione sport</button></div>
+<h2 id="eventsPageTitle">Eventi</h2>
+<p class="muted" id="eventsPageText">Qui vedi gli eventi già creati e puoi chiedere di partecipare.</p>
+<div class="actions"><button type="button" class="secondary" id="openCreateBtn">➕ Crea un nuovo evento</button><button type="button" class="secondary hidden" id="backEventsBtn">← Torna agli eventi</button></div>
+</div>
+<div class="notice demoNotice"><strong>Demo con soli dati di prova.</strong> I dati restano solo in questo browser (localStorage), con login solo dimostrativo. Non inserire dati reali.</div>
 <div id="msg" role="status"></div>
 <div class="guide" id="guide"><strong>Cosa faccio adesso?</strong> <span id="guideText"></span></div>
 <div class="card" id="authCard">
@@ -57,10 +65,10 @@ select.smallSel{width:auto;padding:6px}.chat{background:#f7fbf7;border:1px solid
 </div>
 <div class="card hidden" id="notificationsCard"><h2>🔔 Notifiche in-app <span id="notifCount" class="badge"></span></h2><div id="notifications"><p class="muted">Accedi per vedere le notifiche.</p></div><div class="actions"><button id="readNotifBtn" type="button" class="secondary small">Segna tutte lette</button></div></div>
 <div class="card hidden" id="myMatchesCard"><h2>📋 Le mie partite</h2><div id="myMatches"><p class="muted">Accedi per vedere partite create e richieste inviate.</p></div></div>
-<div class="card"><h2>🛡️ Moderazione e blocchi</h2><div id="moderation"><p class="muted">Accedi per segnalazioni e utenti bloccati.</p></div></div>
+<div class="card" id="moderationCard"><h2>🛡️ Moderazione e blocchi</h2><div id="moderation"><p class="muted">Accedi per segnalazioni e utenti bloccati.</p></div></div>
 
 <div class="grid hidden" id="eventArea">
-<section>
+<section id="createSection" class="hidden">
 <div class="card">
 <h2>➕ Crea una partita</h2>
 <p class="muted">Come organizzatore scegli sport, luogo, quando e numero massimo di persone.</p>
@@ -87,7 +95,7 @@ select.smallSel{width:auto;padding:6px}.chat{background:#f7fbf7;border:1px solid
 </div>
 <div class="card"><h2>Dati di prova</h2><p class="muted">Ripristina le partite di esempio cancellando quelle salvate in questo browser.</p><button id="resetBtn" class="secondary" type="button">Ripristina esempi</button></div>
 </section>
-<section>
+<section id="eventsSection">
 <div class="card">
 <h2 id="matchesTitle">🏟️ Partite disponibili</h2>
 <div class="toolbar"><input id="search" placeholder="Cerca luogo, centro o organizzatore in questo sport" aria-label="Cerca partite"></div>
@@ -154,7 +162,7 @@ function seed(){return {users:seedUsers(),session:"",notifications:[],reports:[]
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){state=seed()}
 if(!state.users)state=seed();
-let selectedId=state.matches[0]?.id||"", selectedSport="";
+let selectedId=state.matches[0]?.id||"", selectedSport="", view="sports";
 const SPORT_ICONS={"Calcio a 5":"⚽","Calcio":"⚽","Basket":"🏀","Pallavolo":"🏐","Tennis":"🎾","Padel":"🎾","Beach volley":"🏖️","Corsa":"🏃","Ciclismo":"🚴","Altro":"🏅"};
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
 function me(){return state.users.find(u=>u.email===state.session)||null}
@@ -186,22 +194,33 @@ function renderSportHub(){
   <span class="icon">${SPORT_ICONS[sp]||"🏅"}</span><span class="name">${esc(sp)}</span>
   <span class="counts">${ms.length} ${ms.length===1?"partita":"partite"} · ${free} posti liberi · ${pend} richieste in attesa</span></button>`}).join("");
  document.querySelectorAll("[data-sport]").forEach(b=>b.onclick=()=>selectSport(b.dataset.sport));
- const open=!!selectedSport;
- $("eventArea").classList.toggle("hidden",!open);
- $("myMatchesCard").classList.toggle("hidden",!open);
- $("notificationsCard").classList.toggle("hidden",!open);
+ const inSport=view!=="sports"&&!!selectedSport;
+ $("sportTop").classList.toggle("hidden",view!=="sports");
+ $("eventsHeader").classList.toggle("hidden",!inSport);
+ $("eventArea").classList.toggle("hidden",!inSport);
+ $("eventArea").classList.toggle("single",true);
+ $("createSection").classList.toggle("hidden",view!=="create");
+ $("eventsSection").classList.toggle("hidden",view!=="events");
+ $("openCreateBtn").classList.toggle("hidden",view!=="events");
+ $("backEventsBtn").classList.toggle("hidden",view!=="create");
+ $("eventsPageTitle").textContent=view==="create"?("➕ Crea evento — "+selectedSport):("🏟️ Eventi di "+selectedSport);
+ $("eventsPageText").textContent=view==="create"?"Creazione separata: compila il modulo, poi torni alla pagina eventi di "+selectedSport+".":"Eventi già creati di "+selectedSport+": guarda disponibilità e premi Partecipa. La creazione è un pulsante separato qui sotto.";
+ $("myMatchesCard").classList.toggle("hidden",view!=="events");
+ $("notificationsCard").classList.toggle("hidden",view!=="events");
+ $("authCard").classList.toggle("hidden",view==="sports");
+ $("moderationCard").classList.toggle("hidden",view!=="events");
 }
-function selectSport(sp){selectedSport=sp;
+function selectSport(sp){selectedSport=sp;view="events";
  if([...$("sport").options].some(o=>o.value===sp||o.text===sp)){$("sport").value=sp;fillCentres()}
- const first=state.matches.find(m=>visible(m)&&m.sport===sp);if(first)selectedId=first.id;render();const ea=$("eventArea");if(ea&&ea.scrollIntoView)ea.scrollIntoView({behavior:"smooth",block:"start"})}
+ const first=state.matches.find(m=>visible(m)&&m.sport===sp);if(first)selectedId=first.id;render();window.scrollTo&&window.scrollTo({top:0,behavior:"smooth"})}
 function renderAuth(){const u=me();
  $("authBox").classList.toggle("hidden",!!u);$("userBox").classList.toggle("hidden",!u);
  if(u){$("userInfo").innerHTML=`Accesso demo come <strong>${esc(u.name)}</strong> (${esc(u.email)}) · ruolo: <strong>${esc(u.role)}</strong>`;
   $("myScore").innerHTML=`<span class="score">${esc(scoreText(u.email))}</span><br><span class="muted">${esc(orgScoreText(u.email))}</span>`;
   $("org").value=u.name;$("org").readOnly=true;$("pname").value=u.name;$("pname").readOnly=true;
  }else{$("org").readOnly=false;$("pname").readOnly=false}
- $("guideText").textContent=!selectedSport?"scegli uno sport in alto.":!u?"accedi o registrati demo per creare una partita o chiedere di partecipare; da ospite puoi solo guardare.":
-  "scegli una partita di "+selectedSport+" e premi Partecipa, oppure crea la tua partita: sarai tu ad accettare le richieste.";
+ $("guideText").textContent=view==="sports"?"scegli uno sport: si apre la pagina degli eventi già creati di quello sport.":view==="create"?"stai creando un evento separato; per partecipare torna agli eventi.":!u?"sei nella pagina eventi di "+selectedSport+": accedi o registrati demo per chiedere di partecipare; da ospite puoi solo guardare.":
+  "scegli un evento già creato di "+selectedSport+" e premi Partecipa. Solo se vuoi organizzarne uno nuovo usa il pulsante secondario Crea un nuovo evento.";
  const ns=u?state.notifications.filter(n=>n.email===u.email):[];
  $("notifCount").textContent=u?ns.filter(n=>!n.read).length+" nuove":"";
  $("notifications").innerHTML=!u?"<p class='muted'>Accedi per vedere le notifiche.</p>":ns.length?ns.slice(0,20).map(n=>`<div class="notif ${n.read?"":"unread"}">${esc(n.text)}<br><span class="muted">${new Date(n.at).toLocaleString("it-IT")}</span></div>`).join(""):"<p class='muted'>Nessuna notifica.</p>";
@@ -249,7 +268,7 @@ function render(){
  <div class="actions"><button type="button" class="small" data-join="${m.id}" ${m.status!=="pubblicata"?"disabled":""}>Partecipa</button>
  <a href="${mapsUrl(m)}" target="_blank" rel="noopener"><button type="button" class="small secondary">Apri in Google Maps</button></a>
  ${u&&m.organizerEmail!==u.email?`<button type="button" class="small secondary" data-report="${m.id}">Segnala</button><button type="button" class="small danger" data-block="${esc(m.organizerEmail)}|${esc(m.organizer)}">Blocca organizzatore</button>`:""}</div></article>`).join("")
- :(!selectedSport?"<p class='muted'>👆 Scegli prima uno sport in alto alla schermata: vedrai solo le partite e le richieste di quello sport.</p>":"<p class='muted'>Nessuna partita di "+esc(selectedSport)+" trovata. Creane una o cambia ricerca/zona.</p>");
+ :(!selectedSport?"<p class='muted'>👆 Scegli prima uno sport in alto alla schermata: vedrai solo le partite e le richieste di quello sport.</p>":"<p class='muted'>Nessun evento di "+esc(selectedSport)+" trovato. Cambia ricerca/zona, oppure usa il pulsante secondario Crea un nuovo evento qui sopra.</p>");
  document.querySelectorAll("[data-join]").forEach(b=>b.onclick=()=>{selectedId=b.dataset.join;renderJoin();$("joinCard").scrollIntoView&&$("joinCard").scrollIntoView({behavior:"smooth"})});
  renderJoin();renderOrganizer();bindActions();
 }
@@ -360,7 +379,7 @@ $("createBtn").onclick=()=>{const u=me();if(!u){show("Accedi o registrati demo p
  if(!(m.quota>=0))missing.push("quota campo valida");
  if(missing.length){show("Manca o non va bene: "+missing.join(", ")+". Correggi e riprova.",false);return}
  if(u.role==="partecipante")u.role="organizzatore";
- state.matches.unshift(m);selectedId=m.id;selectedSport=m.sport;save();render();
+ state.matches.unshift(m);selectedId=m.id;selectedSport=m.sport;view="events";save();render();window.scrollTo&&window.scrollTo({top:0,behavior:"smooth"});
  show("Partita "+m.status+": "+m.sport+" — "+m.title+". Tu sei l'organizzatore: accetti o rifiuti le richieste dal pannello organizzatore.")};
 $("joinBtn").onclick=()=>{const u=me(),m=state.matches.find(x=>x.id===selectedId);
  if(!u){show("Accedi o registrati demo prima di chiedere di partecipare.",false);return}
@@ -378,13 +397,16 @@ $("joinBtn").onclick=()=>{const u=me(),m=state.matches.find(x=>x.id===selectedId
  save();render();
  show(r.status==="lista d'attesa"?("Partita piena: sei in lista d'attesa. L'organizzatore potrà accettarti se si libera un posto.")
  :("Richiesta inviata a "+m.organizer+": resta in attesa finché l'organizzatore non la accetta."))};
-$("resetBtn").onclick=()=>{if(!confirm("Ripristinare esempi e account demo? I dati salvati in questo browser verranno cancellati."))return;state=seed();selectedId=state.matches[0].id;selectedSport="";save();render();show("Esempi ripristinati.")};
+$("resetBtn").onclick=()=>{if(!confirm("Ripristinare esempi e account demo? I dati salvati in questo browser verranno cancellati."))return;state=seed();selectedId=state.matches[0].id;selectedSport="";view="sports";save();render();show("Esempi ripristinati.")};
 function fillZones(){const opts=Object.keys(ZONES).map(z=>`<option>${esc(z)}</option>`).join("");$("zone").innerHTML=opts;$("myZone").innerHTML='<option value="">Non indicata</option>'+opts;$("filterZone").innerHTML='<option value="">Tutte le zone</option>'+opts}
 function fillCentres(){const sport=$("sport").value;const list=CENTRES.filter(c=>c.sports.includes(sport));const others=CENTRES.filter(c=>!c.sports.includes(sport));
  $("centre").innerHTML='<option value="">— Luogo libero / altro —</option>'+(list.length?'<optgroup label="Consigliati per '+esc(sport)+'">'+list.map(c=>`<option>${esc(c.name)}</option>`).join("")+"</optgroup>":"")+'<optgroup label="Altri centri">'+others.map(c=>`<option>${esc(c.name)}</option>`).join("")+"</optgroup>"}
 $("sport").onchange=fillCentres;
 $("centre").onchange=()=>{const c=CENTRES.find(x=>x.name===$("centre").value);if(c){$("zone").value=c.zone;$("place").value=c.address;$("centreInfo").innerHTML='Sport in questo centro: '+esc(c.sports.join(", "))+' · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.name+" "+c.address)+'">Apri in Google Maps</a>'}else $("centreInfo").textContent=""};
 $("filterZone").onchange=render;$("myZone").onchange=render;$("sortDist").onchange=render;
+$("backSportsBtn").onclick=()=>{view="sports";selectedSport="";render();window.scrollTo&&window.scrollTo({top:0,behavior:"smooth"})};
+$("openCreateBtn").onclick=()=>{view="create";render();window.scrollTo&&window.scrollTo({top:0,behavior:"smooth"})};
+$("backEventsBtn").onclick=()=>{view="events";render();window.scrollTo&&window.scrollTo({top:0,behavior:"smooth"})};
 fillZones();fillCentres();save();render();
 
 </script>

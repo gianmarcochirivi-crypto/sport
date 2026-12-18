@@ -58,4 +58,4 @@ Da valutare solo con sì di Gianmarco dopo costi aggiornati verificati sui listi
 - Punteggio: solo organizzatore, dopo giocata, presenza + affidabilità/puntualità/comportamento/livello 1-5; media con numero valutazioni e avviso poche partite.
 - Notifiche solo in-app demo; moderazione base segnala/blocca; quota solo promemoria pagato/non pagato.
 
-- Prima della selezione sport non mostrare disponibilità/partite/richieste né creazione evento: la selezione sport è la prima sezione, sopra la creazione; dopo la scelta si aprono solo le sezioni dello sport selezionato.
+- Prima della selezione sport non mostrare disponibilità/partite/richieste né creazione evento. Scegliendo uno sport si apre la pagina/vista degli eventi già creati di quello sport, per vedere e partecipare, non la creazione. La creazione è separata con pulsante secondario; pulsanti per tornare agli eventi e alla selezione sport.
