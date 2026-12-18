@@ -47,3 +47,9 @@ Sistema sponsor configurabile solo dimostrativo: slot banner in home selezione s
 
 ## Grafiche per sport
 Selezione ed eventi hanno sfondi originali CSS leggeri dedicati a ogni sport (campo, parquet, rete, terra, vetro padel, spiaggia, pista, strada), senza immagini esterne o asset coperti da copyright. Testo con velo scuro per leggibilità mobile.
+
+## Aggiornamento premium + calendario prenotazioni (2026-12-18)
+- Restyling premium professionale, responsive smartphone/tablet/desktop, funzioni esistenti mantenute: selezione sport prima, eventi/partecipa, punteggio, sponsor.
+- Calendario prenotazioni giornaliero/settimanale/mensile, fasce orarie, conferma, modifica/cancellazione, Le mie prenotazioni future/storico.
+- Admin demo disponibilità: giorni/orari apertura, durata fascia, blocco date/fasce, tutte le prenotazioni.
+- Anti doppia prenotazione demo transazionale in localStorage: rilettura dati prima del salvataggio e blocco sovrapposizioni stesso campo. Non è ancora database condiviso tra telefoni: backend vero Firebase/server da approvare con costi prima.

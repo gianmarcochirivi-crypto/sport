@@ -70,3 +70,8 @@ Da valutare solo con sì di Gianmarco dopo costi aggiornati verificati sui listi
 
 ## Grafiche per sport
 Ogni sport ha tema grafico originale CSS nella scheda di selezione e nell'intestazione eventi; sport personalizzati usano tema generico. Nessun asset esterno/copyright, leggibilità prioritaria su mobile.
+
+## Calendario prenotazioni e restyling premium
+Analisi: app statica HTML/CSS/JS, localStorage, login demo, nessuna dipendenza. Integrazione senza ricostruzione.
+Prenotazioni per centro/campo dello sport selezionato, viste giorno/settimana/mese, disponibilità da regole admin, notifiche in-app conferma/modifica/cancellazione/promemoria 24h.
+Residuo backend: per anti-doppia reale tra dispositivi serve database condiviso con transazioni (Firebase Firestore consigliato gratuito Spark da verificare/approvare, regole sicurezza, login vero, privacy). Nessuna attivazione/spesa fatta.

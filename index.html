@@ -57,29 +57,45 @@ body[data-theme]{background:linear-gradient(180deg,var(--page),#f4f7f4 420px)}
 .theme-ciclismo{--accent:#38bdf8;--page:#e0f2fe;--art:linear-gradient(165deg,transparent 58%,rgba(255,255,255,.9) 59% 61%,transparent 62%),linear-gradient(180deg,#7dd3fc 0 55%,#64748b 56% 100%)}
 .theme-altro{--accent:#a78bfa;--page:#ede9fe;--art:radial-gradient(circle at 82% 20%,rgba(255,255,255,.55),transparent 80px),linear-gradient(135deg,#6d28d9,#db2777)}
 @media(max-width:520px){.sportGrid{grid-template-columns:repeat(2,1fr)}.sportBtn{min-height:122px;padding:12px}.sportBtn .name{font-size:16px}#eventsHeader{min-height:170px}}
+
+/* Restyling premium professionale */
+:root{--bg:#eef1f4;--ink:#111827;--muted:#5b6472;--green:#0f766e;--green2:#115e59;--line:#d9dee6;--warn:#fef3c7;--bad:#b42318;--blue:#1d4ed8}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#e8edf2,#f7f8fa 360px);letter-spacing:.01em}
+header{background:linear-gradient(135deg,#0b1220,#123332 58%,#0f766e);padding:34px 18px;border-bottom:1px solid rgba(255,255,255,.16)}
+header h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.03em}header p{color:#d7e3e1;max-width:760px;line-height:1.55}
+main{max-width:1180px;padding:22px 16px 40px}.card{border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(15,23,42,.06);border-color:#dde3ea}
+h2{font-size:22px;letter-spacing:-.02em}h3{letter-spacing:-.01em}button{border-radius:12px;background:#0f766e;transition:transform .15s,background .15s,box-shadow .15s}button:hover{background:#115e59;transform:translateY(-1px)}button.secondary{background:#e6f0ee;color:#115e59}button.danger{background:#fef2f2}
+input,select,textarea{border-radius:12px;border-color:#cbd5e1;padding:12px}input:focus,select:focus,textarea:focus{outline:3px solid rgba(15,118,110,.18);border-color:#0f766e}
+.sportBtn{min-height:118px;border-radius:18px;box-shadow:0 12px 28px rgba(15,23,42,.16)}.sportBtn .icon{width:40px;height:40px;font-size:21px;background:rgba(255,255,255,.92)}
+.sponsor{border:1px solid #e7c66a;background:#fffbeb}.guide{background:#eff6ff;border-color:#bfdbfe}.notice{border-radius:14px}
+.calToolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.calDay{min-height:86px;text-align:left;background:#f8fafc;color:#111827;border:1px solid #d9dee6;padding:10px}.calDay:hover{background:#ecfdf5}.calDay.unavailable{opacity:.45;background:#f1f5f9}.calDay.selected{box-shadow:0 0 0 3px rgba(15,118,110,.35);background:#ecfdf5}.calDay small{display:block;color:#5b6472;margin-top:6px;line-height:1.35}
+.slotGrid{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.slotBtn{background:#e6f0ee;color:#115e59}.slotBtn.selected{background:#0f766e;color:#fff}.slotBtn:disabled{background:#e5e7eb;color:#6b7280}
+.weekGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.weekDay{border:1px solid #d9dee6;border-radius:14px;padding:12px;background:#fbfcfd}
+@media(max-width:640px){.calGrid{grid-template-columns:repeat(7,minmax(42px,1fr));gap:5px}.calDay{min-height:68px;padding:7px;font-size:13px}.card{padding:16px}header{padding:26px 16px}}
+@media(min-width:641px) and (max-width:1024px){.sportGrid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<header><h1>⚽ Sport</h1><p>Organizza partite di qualsiasi sport: l'organizzatore decide i posti e accetta le richieste.</p></header>
+<header><h1>Sport</h1><p>Organizza partite di qualsiasi sport: l'organizzatore decide i posti e accetta le richieste.</p></header>
 <main>
 <div class="card topSport" id="sportTop">
-<h2>🏅 Scegli lo sport</h2>
+<h2>Scegli lo sport</h2>
 <p class="muted">Prima cosa: scegli lo sport. Si apre la pagina degli eventi già creati di quello sport, dove puoi vedere e partecipare. La creazione è separata, dopo.</p>
 <div id="sportHub" class="sportGrid"></div>
 </div>
-<div class="card" id="homeSponsor"><h2>📣 Sponsor locali</h2><div id="homeSponsorSlot"></div></div>
-<div class="card" id="consentCard"><h2>🔐 Privacy e pubblicità (demo)</h2><p class="muted" id="consentText">Placeholder consenso: in questa demo non c'è nessuna rete pubblicitaria reale (niente AdSense), nessuno sponsor vero e nessun tracciamento esterno. I click sugli sponsor di prova sono contati solo in questo browser.</p><div class="actions"><button type="button" class="small" id="consentYes">Accetto sponsor per sport/zona (demo)</button><button type="button" class="small secondary" id="consentNo">Solo sponsor generici</button></div></div>
+<div class="card" id="homeSponsor"><h2>Sponsor locali</h2><div id="homeSponsorSlot"></div></div>
+<div class="card" id="consentCard"><h2>Privacy e pubblicità (demo)</h2><p class="muted" id="consentText">Placeholder consenso: in questa demo non c'è nessuna rete pubblicitaria reale (niente AdSense), nessuno sponsor vero e nessun tracciamento esterno. I click sugli sponsor di prova sono contati solo in questo browser.</p><div class="actions"><button type="button" class="small" id="consentYes">Accetto sponsor per sport/zona (demo)</button><button type="button" class="small secondary" id="consentNo">Solo sponsor generici</button></div></div>
 <div class="card hidden" id="eventsHeader">
 <div class="actions" style="margin:0 0 10px"><button type="button" class="secondary" id="backSportsBtn">← Torna alla selezione sport</button></div>
 <h2 id="eventsPageTitle">Eventi</h2>
 <p class="muted" id="eventsPageText">Qui vedi gli eventi già creati e puoi chiedere di partecipare.</p>
-<div class="actions"><button type="button" class="secondary" id="openCreateBtn">➕ Crea un nuovo evento</button><button type="button" class="secondary hidden" id="backEventsBtn">← Torna agli eventi</button></div>
+<div class="actions"><button type="button" class="secondary" id="openEventsBtn">Eventi</button><button type="button" class="secondary" id="openBookingsBtn">Prenotazioni calendario</button><button type="button" class="secondary" id="openMyBookingsBtn">Le mie prenotazioni</button><button type="button" class="secondary" id="openAdminBookingsBtn">Admin disponibilità</button><button type="button" class="secondary" id="openCreateBtn">Crea un nuovo evento</button><button type="button" class="secondary hidden" id="backEventsBtn">← Torna agli eventi</button></div>
 </div>
 <div class="notice demoNotice"><strong>Demo con soli dati di prova.</strong> I dati restano solo in questo browser (localStorage), con login solo dimostrativo. Non inserire dati reali.</div>
 <div id="msg" role="status"></div>
 <div class="guide" id="guide"><strong>Cosa faccio adesso?</strong> <span id="guideText"></span></div>
 <div class="card" id="authCard">
-<h2>👤 Account demo</h2>
+<h2>Account demo</h2>
 <div class="notice"><strong>Versione di prova, le password non sono protette. Non usare password vere.</strong> Login solo in questo browser, nessun server: gli altri telefoni non vedono i tuoi dati.</div>
 <div id="authBox">
 <div class="row"><div><label for="authName">Nome</label><input id="authName" placeholder="Es. Luca (prova)"></div>
@@ -91,10 +107,10 @@ body[data-theme]{background:linear-gradient(180deg,var(--page),#f4f7f4 420px)}
 </div>
 <div id="userBox" class="hidden"><p id="userInfo"></p><p id="myScore"></p><div class="actions"><button id="logoutBtn" type="button" class="secondary">Esci</button><button id="exportBtn" type="button" class="secondary">Esporta i miei dati demo</button><button id="deleteAccountBtn" type="button" class="danger">Cancella account demo</button></div></div>
 </div>
-<div class="card hidden" id="notificationsCard"><h2>🔔 Notifiche in-app <span id="notifCount" class="badge"></span></h2><div id="notifications"><p class="muted">Accedi per vedere le notifiche.</p></div><div class="actions"><button id="readNotifBtn" type="button" class="secondary small">Segna tutte lette</button></div></div>
-<div class="card hidden" id="myMatchesCard"><h2>📋 Le mie partite</h2><div id="myMatches"><p class="muted">Accedi per vedere partite create e richieste inviate.</p></div></div>
-<div class="card" id="moderationCard"><h2>🛡️ Moderazione e blocchi</h2><div id="moderation"><p class="muted">Accedi per segnalazioni e utenti bloccati.</p></div></div>
-<div class="card hidden" id="sponsorAdminCard"><h2>📣 Admin sponsor (demo)</h2><p class="muted">Solo moderatore demo (moderatore@prova.it / prova123). Aggiungi, attiva/disattiva sponsor locali di prova e vedi i click contati in questo browser. Nessuna rete pubblicitaria reale, nessuna spesa.</p>
+<div class="card hidden" id="notificationsCard"><h2>Notifiche in-app <span id="notifCount" class="badge"></span></h2><div id="notifications"><p class="muted">Accedi per vedere le notifiche.</p></div><div class="actions"><button id="readNotifBtn" type="button" class="secondary small">Segna tutte lette</button></div></div>
+<div class="card hidden" id="myMatchesCard"><h2>Le mie partite</h2><div id="myMatches"><p class="muted">Accedi per vedere partite create e richieste inviate.</p></div></div>
+<div class="card" id="moderationCard"><h2>Moderazione e blocchi</h2><div id="moderation"><p class="muted">Accedi per segnalazioni e utenti bloccati.</p></div></div>
+<div class="card hidden" id="sponsorAdminCard"><h2>Admin sponsor (demo)</h2><p class="muted">Solo moderatore demo (moderatore@prova.it / prova123). Aggiungi, attiva/disattiva sponsor locali di prova e vedi i click contati in questo browser. Nessuna rete pubblicitaria reale, nessuna spesa.</p>
 <div class="row"><div><label for="spName">Nome sponsor *</label><input id="spName" placeholder="Es. Negozio Sport Triggiano (prova)"></div>
 <div><label for="spHeadline">Testo banner *</label><input id="spHeadline" placeholder="Es. Scarpe calcetto -20% questa settimana"></div></div>
 <div class="row"><div><label for="spSport">Sport</label><select id="spSport"></select></div>
@@ -105,10 +121,36 @@ body[data-theme]{background:linear-gradient(180deg,var(--page),#f4f7f4 420px)}
 <div class="actions"><button type="button" id="addSponsorBtn">Aggiungi sponsor demo</button></div>
 <div id="sponsorAdminList"></div></div>
 
+
+<div class="card hidden" id="bookingCard"><h2>Prenotazioni tramite calendario</h2>
+<p class="muted">Scegli centro/campo, data e fascia oraria. In demo il controllo anti doppia prenotazione è transazionale nel browser: prima di salvare rilegge i dati aggiornati e blocca sovrapposizioni sullo stesso campo. Il database condiviso vero richiede approvazione Firebase/server.</p>
+<div class="row"><div><label for="bookResource">Centro / campo</label><select id="bookResource"></select></div>
+<div><label for="bookDate">Data</label><input id="bookDate" type="date"></div></div>
+<div class="calToolbar"><button type="button" class="small secondary" data-cal-mode="day">Giornaliera</button><button type="button" class="small secondary" data-cal-mode="week">Settimanale</button><button type="button" class="small secondary" data-cal-mode="month">Mensile</button>
+<button type="button" class="small secondary" id="calPrev">← Periodo precedente</button><button type="button" class="small secondary" id="calToday">Oggi</button><button type="button" class="small secondary" id="calNext">Periodo successivo →</button><strong id="calTitle"></strong></div>
+<div id="calendarBox"></div>
+<h3>Fasce orarie prenotabili</h3><div id="slotBox" class="slotGrid"></div>
+<div class="row"><div><label for="bookName">Nome *</label><input id="bookName" placeholder="Nome prenotazione"></div>
+<div><label for="bookEmail">Email *</label><input id="bookEmail" type="email" placeholder="nome@prova.it"></div></div>
+<label for="bookNotes">Note</label><textarea id="bookNotes" rows="2" placeholder="Es. partita calcio a 5, 10 persone"></textarea>
+<div class="actions"><button type="button" id="confirmBookingBtn">Conferma prenotazione</button><button type="button" class="secondary hidden" id="cancelEditBookingBtn">Annulla modifica</button></div>
+<p class="muted" id="bookingSummary"></p></div>
+<div class="card hidden" id="myBookingsCard"><h2>Le mie prenotazioni</h2><div id="myBookings"></div></div>
+<div class="card hidden" id="adminBookingsCard"><h2>Admin disponibilità e prenotazioni</h2>
+<p class="muted">Solo moderatore/organizzatore demo. Imposta apertura, durata fascia, blocchi e gestisci tutte le prenotazioni.</p>
+<div class="row"><div><label for="availStart">Ora apertura</label><input id="availStart" type="number" min="0" max="23"></div>
+<div><label for="availEnd">Ora chiusura</label><input id="availEnd" type="number" min="1" max="24"></div></div>
+<div class="row"><div><label for="availDuration">Durata prenotazione minuti</label><select id="availDuration"><option>30</option><option>60</option><option>90</option><option>120</option></select></div>
+<div><label>Giorni aperti</label><div id="availDays"></div></div></div>
+<div class="actions"><button type="button" id="saveAvailabilityBtn">Salva disponibilità</button></div>
+<div class="row"><div><label for="blockDate">Blocca data intera</label><input id="blockDate" type="date"></div>
+<div><label for="blockSlot">Blocca fascia (data + ora)</label><input id="blockSlot" type="datetime-local"></div></div>
+<div class="actions"><button type="button" class="secondary" id="addBlockDateBtn">Blocca data</button><button type="button" class="secondary" id="addBlockSlotBtn">Blocca fascia</button></div>
+<div id="adminAvailabilityInfo"></div><h3>Calendario generale / tutte le prenotazioni</h3><div id="adminBookings"></div></div>
 <div class="grid hidden" id="eventArea">
 <section id="createSection" class="hidden">
 <div class="card">
-<h2>➕ Crea una partita</h2>
+<h2>Crea una partita</h2>
 <p class="muted">Come organizzatore scegli sport, luogo, quando e numero massimo di persone.</p>
 <label for="org">Nome organizzatore *</label><input id="org" value="Gianmarco (prova)" autocomplete="off">
 <label for="sport">Sport *</label>
@@ -134,9 +176,9 @@ body[data-theme]{background:linear-gradient(180deg,var(--page),#f4f7f4 420px)}
 <div class="card"><h2>Dati di prova</h2><p class="muted">Ripristina le partite di esempio cancellando quelle salvate in questo browser.</p><button id="resetBtn" class="secondary" type="button">Ripristina esempi</button></div>
 </section>
 <section id="eventsSection">
-<div class="card"><h2>📣 Sponsor di questo sport/zona</h2><div id="eventSponsorSlot"></div><div id="sponsoredCentres"></div></div>
+<div class="card"><h2>Sponsor di questo sport/zona</h2><div id="eventSponsorSlot"></div><div id="sponsoredCentres"></div></div>
 <div class="card">
-<h2 id="matchesTitle">🏟️ Partite disponibili</h2>
+<h2 id="matchesTitle">Partite disponibili</h2>
 <div class="toolbar"><input id="search" placeholder="Cerca luogo, centro o organizzatore in questo sport" aria-label="Cerca partite"></div>
 <div class="row" style="margin-top:10px"><div><label for="filterZone">Zona</label><select id="filterZone"><option value="">Tutte le zone</option></select></div>
 <div><label for="myZone">La mia zona (per la distanza)</label><select id="myZone"></select></div></div>
@@ -144,7 +186,7 @@ body[data-theme]{background:linear-gradient(180deg,var(--page),#f4f7f4 420px)}
 <div id="matches"></div>
 </div>
 <div class="card" id="joinCard">
-<h2>🙋 Chiedi di partecipare</h2>
+<h2>Chiedi di partecipare</h2>
 <p id="joinInfo" class="muted">Scegli “Partecipa” su una partita.</p>
 <label for="pname">Il tuo nome *</label><input id="pname" placeholder="Es. Luca (prova)">
 <label for="availType">La tua disponibilità *</label>
@@ -157,7 +199,7 @@ body[data-theme]{background:linear-gradient(180deg,var(--page),#f4f7f4 420px)}
 <p class="muted">La richiesta resta “in attesa” finché l'organizzatore non la accetta. Se la partita è piena vai in lista d'attesa.</p>
 </div>
 <div class="card">
-<h2 id="organizerTitle">🧑‍⚖️ Pannello organizzatore</h2>
+<h2 id="organizerTitle">Pannello organizzatore</h2>
 <p class="muted">Qui l'organizzatore accetta o rifiuta le richieste. Vedi solo le partite create da te con il login demo. Solo tu accetti/rifiuti, gestisci lista d'attesa, squadre, quota e punteggio.</p>
 <p class="muted" id="orgWho"></p>
 <div id="organizer"></div>
@@ -208,6 +250,9 @@ try{state=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){state=seed()}
 if(!state.users)state=seed();
 if(!Array.isArray(state.sponsors))state.sponsors=seedSponsors();
 if(!("adConsent" in state))state.adConsent=null;
+if(!Array.isArray(state.bookings))state.bookings=[];
+if(!state.availability)state.availability={openDays:[1,2,3,4,5,6],startHour:9,endHour:21,duration:60,blockedDates:[],blockedSlots:[]};
+let calMode="month",calCursor=new Date(),selectedSlot="",editingBookingId="";
 let selectedId=state.matches[0]?.id||"", selectedSport="", view="sports";
 const SPORT_ICONS={"Calcio a 5":"⚽","Calcio":"⚽","Basket":"🏀","Pallavolo":"🏐","Tennis":"🎾","Padel":"🎾","Beach volley":"🏖️","Corsa":"🏃","Ciclismo":"🚴","Altro":"🏅"};
 function sportTheme(sp){const k=(sp||"Altro").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");return "theme-"+(["calcio-a-5","calcio","basket","pallavolo","tennis","padel","beach-volley","corsa","ciclismo"].includes(k)?k:"altro")}
@@ -281,13 +326,16 @@ function renderSportHub(){
  $("eventsHeader").className="card "+sportTheme(selectedSport)+(inSport?"":" hidden");document.body.className=inSport?sportTheme(selectedSport):"";
  $("sportTop").classList.toggle("hidden",view!=="sports");
  $("eventsHeader").classList.toggle("hidden",!inSport);
- $("eventArea").classList.toggle("hidden",!inSport);
+ $("eventArea").classList.toggle("hidden",!inSport||!["events","create"].includes(view));
+ $("bookingCard").classList.toggle("hidden",view!=="bookings");
+ $("myBookingsCard").classList.toggle("hidden",view!=="mybookings");
+ $("adminBookingsCard").classList.toggle("hidden",view!=="adminbookings");
  $("eventArea").classList.toggle("single",true);
  $("createSection").classList.toggle("hidden",view!=="create");
  $("eventsSection").classList.toggle("hidden",view!=="events");
  $("openCreateBtn").classList.toggle("hidden",view!=="events");
  $("backEventsBtn").classList.toggle("hidden",view!=="create");
- $("eventsPageTitle").textContent=view==="create"?("➕ Crea evento — "+selectedSport):("🏟️ Eventi di "+selectedSport);
+ $("eventsPageTitle").textContent=view==="create"?("Crea evento — "+selectedSport):view==="bookings"?("Prenotazioni — "+selectedSport):view==="mybookings"?"Le mie prenotazioni":view==="adminbookings"?"Admin disponibilità":("Eventi di "+selectedSport);
  $("eventsPageText").textContent=view==="create"?"Creazione separata: compila il modulo, poi torni alla pagina eventi di "+selectedSport+".":"Eventi già creati di "+selectedSport+": guarda disponibilità e premi Partecipa. La creazione è un pulsante separato qui sotto.";
  $("myMatchesCard").classList.toggle("hidden",view!=="events");
  $("notificationsCard").classList.toggle("hidden",view!=="events");
@@ -340,8 +388,8 @@ function renderModeration(){const u=me();if(!u){$("moderation").innerHTML="<p cl
  bindActions();
 }
 function render(){
- renderAuth();renderSportHub();renderMy();renderModeration();renderSponsors();
- $("matchesTitle").textContent=selectedSport?("🏟️ Partite di "+selectedSport):"🏟️ Partite disponibili";
+ renderAuth();renderSportHub();renderMy();renderModeration();renderSponsors();renderBookings();checkBookingReminders();
+ $("matchesTitle").textContent=selectedSport?("🏟️ Partite di "+selectedSport):"Partite disponibili";
  const q=$("search").value.trim().toLowerCase(),z=$("filterZone").value,my=$("myZone").value,u=me();
  let list=!selectedSport?[]:state.matches.filter(m=>visible(m)&&m.sport===selectedSport&&(!z||m.zone===z)&&(!q||(m.title+" "+m.place+" "+(m.zone||"")+" "+(m.centre||"")+" "+m.organizer).toLowerCase().includes(q)));
  if($("sortDist").checked&&my)list=[...list].sort((a,b)=>(distKm(my,a.zone)??999)-(distKm(my,b.zone)??999));
@@ -370,7 +418,7 @@ function ratingForm(m,r){if(m.status!=="giocata")return "";
  <label>Commento privato demo</label><input id="commento-${m.id}-${r.id}" placeholder="Solo per organizzatore/moderazione">
  <div class="actions"><button class="small" data-rate="${m.id}:${r.id}">Salva punteggio</button></div></div>`}
 function renderOrganizer(){const u=me();
- $("organizerTitle").textContent=selectedSport?("🧑‍⚖️ Pannello organizzatore — "+selectedSport):"🧑‍⚖️ Pannello organizzatore";
+ $("organizerTitle").textContent=selectedSport?("Pannello organizzatore — "+selectedSport):"Pannello organizzatore";
  $("orgWho").textContent=u?("Stai gestendo solo le tue partite, "+u.name+"."):"Accedi demo: vedrai solo le partite create da te.";
  if(!u){$("organizer").innerHTML="<p class='muted'>Accedi per gestire le tue partite e richieste.</p>";return}
  const mine=state.matches.filter(m=>m.organizerEmail===u.email&&m.sport===selectedSport);
@@ -400,6 +448,67 @@ function decide(mid,rid,status){const m=state.matches.find(x=>x.id===mid),r=m?.r
  save();render();show(status==="accettata"?("Richiesta di "+r.name+" accettata. Posti rimasti: "+spots(m)+"."):("Richiesta di "+r.name+" rifiutata/rimossa. Posti rimasti: "+spots(m)+"."))}
 function downloadIcs(m){const dt=m.when.replace(/[-:]/g,"")+"00";const ics=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","UID:"+m.id+"@sport-demo","DTSTART:"+dt,"SUMMARY:"+m.sport+" — "+m.title,"LOCATION:"+m.place,"END:VEVENT","END:VCALENDAR"].join("\r\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="partita-sport.ics";a.click();show("File calendario scaricato.")}
+
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function parseDateKey(k){const [y,m,d]=String(k).split("-").map(Number);return new Date(y,(m||1)-1,d||1)}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function bookingResources(){const list=CENTRES.filter(c=>!selectedSport||c.sports.includes(selectedSport)).map(c=>c.name);return list.length?list:["Campo generico "+(selectedSport||"Sport")+" (prova)"]}
+function slotTimes(){const a=state.availability,out=[];for(let mins=a.startHour*60;mins+a.duration<=a.endHour*60;mins+=a.duration)out.push(String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0"));return out}
+function overlaps(resource,date,time,excludeId=""){const dur=state.availability.duration;const start=Number(time.slice(0,2))*60+Number(time.slice(3,5)),end=start+dur;
+ return state.bookings.some(b=>b.id!==excludeId&&b.status==="confermata"&&b.resource===resource&&b.date===date&&(()=>{const bs=Number(b.time.slice(0,2))*60+Number(b.time.slice(3,5));return start<bs+(b.duration||dur)&&bs<end})())}
+function slotAvailable(resource,date,time,excludeId=""){const d=parseDateKey(date);if(date<dateKey(new Date()))return false;if(!state.availability.openDays.includes(d.getDay()))return false;
+ if(state.availability.blockedDates.includes(date))return false;if(state.availability.blockedSlots.includes(date+"T"+time))return false;return !overlaps(resource,date,time,excludeId)}
+function availableSlots(resource,date,excludeId=""){return slotTimes().filter(t=>slotAvailable(resource,date,t,excludeId))}
+function freshState(){try{const f=JSON.parse(localStorage.getItem(KEY));if(f&&Array.isArray(f.bookings))state=f}catch(e){}}
+function checkBookingReminders(){const u=me();if(!u)return;let changed=false;const now=Date.now();
+ state.bookings.filter(b=>b.email===u.email&&b.status==="confermata"&&!b.reminderSent).forEach(b=>{const when=new Date(b.date+"T"+b.time).getTime();if(when>now&&when-now<=24*3600*1000){notify(u.email,"Promemoria prenotazione: "+b.resource+" il "+b.date+" alle "+b.time+".");b.reminderSent=true;changed=true}});
+ if(changed)save()}
+function renderBookings(){
+ const res=$("bookResource");if(!res)return;const resources=bookingResources();const cur=res.value;
+ res.innerHTML=resources.map(r=>`<option>${esc(r)}</option>`).join("");if(resources.includes(cur))res.value=cur;
+ if(!$("bookDate").value)$("bookDate").value=dateKey(new Date());
+ const u=me();if(u&&!editingBookingId){$("bookName").value=u.name;$("bookEmail").value=u.email}
+ const resource=res.value,date=$("bookDate").value;
+ document.querySelectorAll("[data-cal-mode]").forEach(b=>b.classList.toggle("selected",b.dataset.calMode===calMode));
+ let title="",html="";
+ if(calMode==="month"){const y=calCursor.getFullYear(),m=calCursor.getMonth();title=calCursor.toLocaleDateString("it-IT",{month:"long",year:"numeric"});
+  const first=new Date(y,m,1),start=addDays(first,-((first.getDay()+6)%7));
+  html='<div class="calGrid">'+["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].map(d=>`<strong>${d}</strong>`).join("")+Array.from({length:42},(_,i)=>{const d=addDays(start,i),k=dateKey(d),slots=availableSlots(resource,k,editingBookingId);
+   return `<button type="button" class="calDay ${slots.length?"":"unavailable"} ${k===date?"selected":""}" data-cal-date="${k}" ${d.getMonth()!==m?'style="opacity:.55"':""}>${d.getDate()}<small>${slots.length?slots.length+" fasce libere":"Non disponibile"}</small></button>`}).join("")+"</div>"}
+ else if(calMode==="week"){const start=addDays(calCursor,-((calCursor.getDay()+6)%7));title="Settimana dal "+start.toLocaleDateString("it-IT");
+  html='<div class="weekGrid">'+Array.from({length:7},(_,i)=>{const d=addDays(start,i),k=dateKey(d),slots=availableSlots(resource,k,editingBookingId);
+   return `<div class="weekDay"><strong>${d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}</strong><p class="muted">${slots.length?slots.join(", "):"Nessuna fascia disponibile"}</p><button type="button" class="small secondary" data-cal-date="${k}">Apri giorno</button></div>`}).join("")+"</div>"}
+ else{title=parseDateKey(date).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});html="<p class='muted'>Vista giornaliera: scegli una fascia oraria qui sotto.</p>"}
+ $("calTitle").textContent=title;$("calendarBox").innerHTML=html;
+ document.querySelectorAll("[data-cal-date]").forEach(b=>b.onclick=()=>{$("bookDate").value=b.dataset.calDate;calCursor=parseDateKey(b.dataset.calDate);selectedSlot="";renderBookings()});
+ const slots=slotTimes();
+ $("slotBox").innerHTML=slots.map(t=>{const ok=slotAvailable(resource,date,t,editingBookingId);return `<button type="button" class="slotBtn ${selectedSlot===t?"selected":""}" data-slot="${t}" ${ok?"":"disabled"}>${t}${ok?"":" · occupata/bloccata"}</button>`}).join("")||"<p class='muted'>Nessuna fascia configurata.</p>";
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{selectedSlot=b.dataset.slot;renderBookings()});
+ $("bookingSummary").textContent=selectedSlot?("Hai scelto "+resource+", "+date+" alle "+selectedSlot+" ("+state.availability.duration+" minuti). Conferma per bloccare la fascia."):"Seleziona data e fascia libera.";
+ $("confirmBookingBtn").textContent=editingBookingId?"Salva modifica prenotazione":"Conferma prenotazione";
+ $("cancelEditBookingBtn").classList.toggle("hidden",!editingBookingId);
+ renderMyBookings();renderAdminBookings();
+}
+function bookingHtml(b,admin=false){return `<div class="req"><strong>${esc(b.sport)} — ${esc(b.resource)}</strong> <span class="badge ${b.status==="cancellata"?"full":""}">${esc(b.status)}</span><br>
+<span class="muted">${esc(b.date)} alle ${esc(b.time)} · ${esc(b.duration)} minuti · ${esc(b.name)} (${esc(b.email)})${b.notes?" · "+esc(b.notes):""}</span>
+<div class="actions">${b.status==="confermata"?`<button type="button" class="small secondary" data-edit-booking="${b.id}">Modifica</button><button type="button" class="small danger" data-cancel-booking="${b.id}">Cancella prenotazione</button>`:""}</div></div>`}
+function bindBookingActions(){
+ document.querySelectorAll("[data-edit-booking]").forEach(b=>b.onclick=()=>{const bk=state.bookings.find(x=>x.id===b.dataset.editBooking);if(!bk)return;editingBookingId=bk.id;selectedSport=bk.sport;view="bookings";$("bookDate").value=bk.date;selectedSlot=bk.time;$("bookName").value=bk.name;$("bookEmail").value=bk.email;$("bookNotes").value=bk.notes||"";render();$("bookResource").value=bk.resource;renderBookings();show("Modifica prenotazione: scegli nuova data/fascia e salva.")});
+ document.querySelectorAll("[data-cancel-booking]").forEach(b=>b.onclick=()=>{freshState();const bk=state.bookings.find(x=>x.id===b.dataset.cancelBooking);if(!bk||bk.status!=="confermata")return;bk.status="cancellata";notify(bk.email,"Prenotazione cancellata: "+bk.resource+" "+bk.date+" "+bk.time+". Fascia liberata.");save();render();show("Prenotazione cancellata: fascia liberata e notifica in-app creata.")});
+}
+function renderMyBookings(){const u=me();if(!u){$("myBookings").innerHTML="<p class='muted'>Accedi demo per vedere prenotazioni future e storico.</p>";return}
+ const mine=state.bookings.filter(b=>b.email===u.email).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const future=mine.filter(b=>b.status==="confermata"&&b.date>=dateKey(new Date())),history=mine.filter(b=>!(b.status==="confermata"&&b.date>=dateKey(new Date())));
+ $("myBookings").innerHTML="<h3>Prenotazioni future</h3>"+(future.length?future.map(b=>bookingHtml(b)).join(""):"<p class='muted'>Nessuna prenotazione futura.</p>")+"<h3>Storico</h3>"+(history.length?history.map(b=>bookingHtml(b)).join(""):"<p class='muted'>Storico vuoto.</p>");
+ bindBookingActions()}
+function renderAdminBookings(){const u=me(),isAdmin=u&&(u.role==="moderatore"||u.role==="organizzatore");
+ if(!isAdmin){$("adminBookings").innerHTML="<p class='muted'>Accedi come moderatore o organizzatore demo.</p>";$("adminAvailabilityInfo").innerHTML="";return}
+ $("availStart").value=state.availability.startHour;$("availEnd").value=state.availability.endHour;$("availDuration").value=String(state.availability.duration);
+ $("availDays").innerHTML=[["1","Lun"],["2","Mar"],["3","Mer"],["4","Gio"],["5","Ven"],["6","Sab"],["0","Dom"]].map(([v,l])=>`<label style="display:inline-block;margin:4px 8px 4px 0;font-weight:500"><input type="checkbox" class="availDay" value="${v}" style="width:auto" ${state.availability.openDays.includes(Number(v))?"checked":""}> ${l}</label>`).join("");
+ $("adminAvailabilityInfo").innerHTML=`<p class="muted">Apertura ${state.availability.startHour}:00–${state.availability.endHour}:00 · durata ${state.availability.duration} minuti · date bloccate: ${state.availability.blockedDates.join(", ")||"nessuna"} · fasce bloccate: ${state.availability.blockedSlots.join(", ")||"nessuna"}</p>`;
+ const all=[...state.bookings].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ $("adminBookings").innerHTML=all.length?all.map(b=>bookingHtml(b,true)).join(""):"<p class='muted'>Nessuna prenotazione.</p>";bindBookingActions()}
+
 function bindActions(){
  const once=(attr,fn)=>document.querySelectorAll("["+attr+"]").forEach(b=>{if(b.dataset.bound)return;b.dataset.bound=1;b.onclick=()=>fn(b)});
  once("data-accept",b=>{const [a,c]=b.dataset.accept.split(":");decide(a,c,"accettata")});
@@ -503,7 +612,37 @@ $("addSponsorBtn").onclick=()=>{const u=me();if(!u||u.role!=="moderatore"){show(
  const slot=$("spCentre").checked?"centro":$("spSlot").value;
  state.sponsors.unshift({id:uid(),name,headline,cta:slot==="centro"?"Vedi il centro":"Scopri l'offerta",url,sport:$("spSport").value,zone:$("spZone").value,slot,centre:$("spCentre").checked||slot==="centro",active:true,clicks:0});
  $("spName").value="";$("spHeadline").value="";save();render();show("Sponsor demo aggiunto e attivo: "+name+" (slot "+slot+").")};
-fillZones();fillCentres();save();render();
+fillZones();fillCentres();save();
+
+$("openEventsBtn").onclick=()=>{view="events";render()};
+$("openBookingsBtn").onclick=()=>{view="bookings";render()};
+$("openMyBookingsBtn").onclick=()=>{view="mybookings";render()};
+$("openAdminBookingsBtn").onclick=()=>{view="adminbookings";render()};
+document.querySelectorAll("[data-cal-mode]").forEach(b=>b.onclick=()=>{calMode=b.dataset.calMode;renderBookings()});
+$("calPrev").onclick=()=>{calCursor=calMode==="month"?new Date(calCursor.getFullYear(),calCursor.getMonth()-1,1):addDays(calCursor,calMode==="week"?-7:-1);if(calMode==="day")$("bookDate").value=dateKey(calCursor);renderBookings()};
+$("calNext").onclick=()=>{calCursor=calMode==="month"?new Date(calCursor.getFullYear(),calCursor.getMonth()+1,1):addDays(calCursor,calMode==="week"?7:1);if(calMode==="day")$("bookDate").value=dateKey(calCursor);renderBookings()};
+$("calToday").onclick=()=>{calCursor=new Date();$("bookDate").value=dateKey(calCursor);selectedSlot="";renderBookings()};
+$("bookResource").onchange=()=>{selectedSlot="";renderBookings()};
+$("bookDate").onchange=()=>{calCursor=parseDateKey($("bookDate").value);selectedSlot="";renderBookings()};
+$("cancelEditBookingBtn").onclick=()=>{editingBookingId="";selectedSlot="";renderBookings()};
+$("confirmBookingBtn").onclick=()=>{const u=me();if(!u){show("Accedi demo per prenotare.",false);return}
+ const resource=$("bookResource").value,date=$("bookDate").value,name=$("bookName").value.trim(),email=$("bookEmail").value.trim().toLowerCase();
+ if(!resource||!date||!selectedSlot||!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){show("Completa centro, data, fascia oraria, nome ed email valida.",false);return}
+ freshState();
+ if(!slotAvailable(resource,date,selectedSlot,editingBookingId)){render();show("Fascia non più disponibile: è occupata o bloccata. Scegli un altro orario.",false);return}
+ if(editingBookingId){const bk=state.bookings.find(x=>x.id===editingBookingId);Object.assign(bk,{resource,date,time:selectedSlot,name,email,notes:$("bookNotes").value.trim(),duration:state.availability.duration,reminderSent:false});
+  notify(email,"Prenotazione modificata: "+resource+" "+date+" alle "+selectedSlot+".");editingBookingId="";save();view="mybookings";render();show("Prenotazione modificata e confermata: "+date+" alle "+selectedSlot+".")}
+ else{const bk={id:uid(),sport:selectedSport,resource,date,time:selectedSlot,duration:state.availability.duration,name,email,notes:$("bookNotes").value.trim(),status:"confermata",reminderSent:false,createdAt:new Date().toISOString()};
+  state.bookings.push(bk);notify(email,"Conferma prenotazione: "+resource+" ("+selectedSport+") il "+date+" alle "+selectedSlot+".");save();view="mybookings";render();show("Prenotazione confermata: "+resource+", "+date+" alle "+selectedSlot+". Notifica in-app creata.")}};
+$("saveAvailabilityBtn").onclick=()=>{const u=me();if(!u||!(u.role==="moderatore"||u.role==="organizzatore")){show("Solo admin demo può modificare disponibilità.",false);return}
+ const start=Number($("availStart").value),end=Number($("availEnd").value),duration=Number($("availDuration").value);
+ const days=[...document.querySelectorAll(".availDay:checked")].map(x=>Number(x.value));
+ if(!(start>=0&&end>start&&end<=24&&[30,60,90,120].includes(duration)&&days.length)){show("Controlla orari, durata e almeno un giorno aperto.",false);return}
+ state.availability={...state.availability,startHour:start,endHour:end,duration,openDays:days};save();render();show("Disponibilità salvata: fasce aggiornate nel calendario.")};
+$("addBlockDateBtn").onclick=()=>{const d=$("blockDate").value;if(!d){show("Scegli la data da bloccare.",false);return}if(!state.availability.blockedDates.includes(d))state.availability.blockedDates.push(d);save();render();show("Data bloccata: "+d)};
+$("addBlockSlotBtn").onclick=()=>{const d=$("blockSlot").value;if(!d){show("Scegli data e ora fascia da bloccare.",false);return}if(!state.availability.blockedSlots.includes(d))state.availability.blockedSlots.push(d);save();render();show("Fascia bloccata: "+d.replace("T"," alle "))};
+window.addEventListener("storage",e=>{if(e.key===KEY){freshState();render()}});
+render();
 
 </script>
 </body>

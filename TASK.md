@@ -103,3 +103,7 @@ Residui server (da approvare con costi prima): dati condivisi tra telefoni, logi
 
 ## Eseguito 2026-12-18 — grafiche per sport
 Sfondi CSS originali dedicati nella selezione e negli eventi, prova jsdom temi/header. Residuo demo localStorage invariato.
+
+## Eseguito 2026-12-18 — Premium + calendario prenotazioni
+Restyling premium e calendario completo demo integrati su main, prove jsdom 18/18.
+DA APPROVARE, NON ESEGUIRE senza sì e costi: Firebase/login vero/database condiviso, notifiche push/email/WhatsApp, pagamenti, Maps API.
