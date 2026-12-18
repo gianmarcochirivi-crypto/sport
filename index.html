@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sport — Organizza partite</title>
+<style>
+:root{--bg:#f4f7f4;--card:#fff;--ink:#17211a;--muted:#5d6b60;--green:#147a3d;--green2:#0d5c2d;--line:#dce5dc;--warn:#fff4d6;--bad:#b42318;--blue:#175cd3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#0d5c2d,#1a9e4b);color:#fff;padding:28px 18px}header h1{margin:0;font-size:34px}header p{margin:6px 0 0;opacity:.92}
+main{max-width:1120px;margin:0 auto;padding:18px}.grid{display:grid;grid-template-columns:380px 1fr;gap:18px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+h2{margin:0 0 12px}h3{margin:14px 0 8px}label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #b9c6bb;border-radius:10px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;background:var(--green);color:#fff}button:hover{background:var(--green2)}
+button.secondary{background:#e8f2e9;color:var(--green2)}button.danger{background:#fdecea;color:var(--bad)}button.small{padding:7px 10px;font-size:14px}button:disabled{opacity:.45;cursor:not-allowed}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#e8f2e9;color:var(--green2);font-size:13px;font-weight:700}.badge.full{background:#fdecea;color:var(--bad)}.badge.wait{background:var(--warn);color:#7a5200}
+.muted{color:var(--muted)}.match{border-top:1px solid var(--line);padding:16px 0}.match:first-of-type{border-top:0}.meta{line-height:1.55}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.notice{background:var(--warn);border:1px solid #ecd28a;padding:12px;border-radius:12px;margin-bottom:18px}
+#msg{white-space:pre-wrap;border-radius:12px;padding:12px;margin-bottom:18px;display:none}#msg.ok{display:block;background:#e8f7ec}#msg.err{display:block;background:#fdecea;color:var(--bad)}
+ul{padding-left:20px}.req{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.toolbar{display:grid;grid-template-columns:1fr 200px;gap:10px}@media(max-width:520px){.toolbar{grid-template-columns:1fr}}
+.hidden{display:none!important}.spots{font-size:20px;font-weight:800;color:var(--green2)}
+</style>
+</head>
+<body>
+<header><h1>⚽ Sport</h1><p>Organizza partite di qualsiasi sport: l'organizzatore decide i posti e accetta le richieste.</p></header>
+<main>
+<div class="notice"><strong>Demo con soli dati di prova.</strong> I dati restano solo in questo browser (localStorage), senza account e senza password. Non inserire dati reali.</div>
+<div id="msg" role="status"></div>
+<div class="grid">
+<section>
+<div class="card">
+<h2>➕ Crea una partita</h2>
+<p class="muted">Come organizzatore scegli sport, luogo, quando e numero massimo di persone.</p>
+<label for="org">Nome organizzatore *</label><input id="org" value="Gianmarco (prova)" autocomplete="off">
+<label for="sport">Sport *</label>
+<select id="sport"><option>Calcio a 5</option><option>Calcio</option><option>Basket</option><option>Pallavolo</option><option>Tennis</option><option>Padel</option><option>Beach volley</option><option>Corsa</option><option>Ciclismo</option><option>Altro</option></select>
+<label for="sportCustom">Altro sport (se hai scelto Altro)</label><input id="sportCustom" placeholder="Es. Arrampicata">
+<label for="title">Titolo partita *</label><input id="title" placeholder="Es. Partita del giovedì sera">
+<label for="zone">Zona *</label><select id="zone"></select>
+<label for="centre">Centro sportivo (consigliato per lo sport scelto)</label><select id="centre"><option value="">— Luogo libero / altro —</option></select>
+<label for="place">Luogo / indirizzo *</label><input id="place" placeholder="Es. Campo comunale, Triggiano">
+<p class="muted" id="centreInfo"></p>
+<label for="mode">Quando si gioca? *</label>
+<select id="mode"><option value="fissa">Data e ora fisse</option><option value="giornata">Disponibilità giornaliera / fascia da concordare</option></select>
+<div id="fixedBox"><label for="when">Data e ora *</label><input id="when" type="datetime-local"></div>
+<div id="dayBox" class="hidden"><div class="row"><div><label for="day">Giorno *</label><input id="day" type="date"></div>
+<div><label for="fascia">Fascia *</label><select id="fascia"><option>Mattina</option><option>Pomeriggio</option><option>Sera</option><option>Tutto il giorno</option><option>Da concordare</option></select></div></div></div>
+<div class="row"><div><label for="max">Numero massimo persone *</label><input id="max" type="number" min="2" max="100" value="10"></div>
+<div><label for="level">Livello</label><select id="level"><option>Tutti</option><option>Principianti</option><option>Intermedio</option><option>Avanzato</option></select></div></div>
+<label for="notes">Note</label><textarea id="notes" rows="3" placeholder="Es. Portare maglia chiara e scura"></textarea>
+<p><button id="createBtn" type="button">Crea partita</button></p>
+</div>
+<div class="card"><h2>Dati di prova</h2><p class="muted">Ripristina le partite di esempio cancellando quelle salvate in questo browser.</p><button id="resetBtn" class="secondary" type="button">Ripristina esempi</button></div>
+</section>
+<section>
+<div class="card">
+<h2>🏟️ Partite disponibili</h2>
+<div class="toolbar"><input id="search" placeholder="Cerca sport, luogo, centro o organizzatore" aria-label="Cerca partite">
+<select id="filterSport" aria-label="Filtra per sport"><option value="">Tutti gli sport</option></select></div>
+<div class="row" style="margin-top:10px"><div><label for="filterZone">Zona</label><select id="filterZone"><option value="">Tutte le zone</option></select></div>
+<div><label for="myZone">La mia zona (per la distanza)</label><select id="myZone"></select></div></div>
+<label style="font-weight:500"><input type="checkbox" id="sortDist" style="width:auto"> Ordina per distanza dalla mia zona</label>
+<div id="matches"></div>
+</div>
+<div class="card" id="joinCard">
+<h2>🙋 Chiedi di partecipare</h2>
+<p id="joinInfo" class="muted">Scegli “Partecipa” su una partita.</p>
+<label for="pname">Il tuo nome *</label><input id="pname" placeholder="Es. Luca (prova)">
+<label for="availType">La tua disponibilità *</label>
+<select id="availType"><option value="oraria">Oraria: posso in queste ore</option><option value="giornaliera">Giornaliera: posso in questo giorno</option></select>
+<div id="availTime"><div class="row"><div><label for="from">Dalle *</label><input id="from" type="time" value="19:00"></div><div><label for="to">Alle *</label><input id="to" type="time" value="21:00"></div></div></div>
+<div id="availDay" class="hidden"><label for="pday">Giorno disponibile *</label><input id="pday" type="date">
+<label for="pfascia">Fascia</label><select id="pfascia"><option>Mattina</option><option>Pomeriggio</option><option>Sera</option><option>Tutto il giorno</option></select></div>
+<label for="pmsg">Messaggio all'organizzatore</label><textarea id="pmsg" rows="2" placeholder="Es. Posso arrivare 10 minuti prima"></textarea>
+<p><button id="joinBtn" type="button">Invia richiesta</button></p>
+<p class="muted">La richiesta resta “in attesa” finché l'organizzatore non la accetta. Se la partita è piena vai in lista d'attesa.</p>
+</div>
+<div class="card">
+<h2>🧑‍⚖️ Pannello organizzatore</h2>
+<p class="muted">Qui l'organizzatore accetta o rifiuta le richieste. Nella demo non c'è password: chi apre questa pagina può usarlo.</p>
+<label for="orgFilter">Nome organizzatore</label><input id="orgFilter" value="Gianmarco (prova)">
+<div id="organizer"></div>
+</div>
+</section>
+</div>
+</main>
+<script>
+"use strict";
+const KEY="sport-demo-v2";
+const ZONES={"Triggiano":[41.063,16.921],"Bari centro/Murat":[41.125,16.872],"Bari San Paolo":[41.105,16.815],"Modugno":[41.093,16.779],"Valenzano":[41.048,16.883],"Capurso":[41.049,16.924],"Noicattaro":[41.035,16.982],"Rutigliano":[40.999,16.997],"Casamassima":[40.95,16.92],"Mola di Bari":[41.06,17.09],"Polignano a Mare":[40.996,17.22],"Bitonto":[41.11,16.69]};
+const CENTRES=[
+{name:"Centro Sportivo Comunale Triggiano (prova)",zone:"Triggiano",sports:["Calcio a 5","Calcio","Basket","Pallavolo"],address:"Via dello Sport, Triggiano BA"},
+{name:"Palazzetto dello Sport Triggiano (prova)",zone:"Triggiano",sports:["Basket","Pallavolo","Beach volley"],address:"Zona sportiva, Triggiano BA"},
+{name:"Circolo Padel Bari Murat (prova)",zone:"Bari centro/Murat",sports:["Padel","Tennis"],address:"Lungomare, Bari BA"},
+{name:"Tennis Club Valenzano (prova)",zone:"Valenzano",sports:["Tennis","Padel"],address:"Via Bari, Valenzano BA"},
+{name:"Campo Sportivo Modugno (prova)",zone:"Modugno",sports:["Calcio","Calcio a 5","Corsa"],address:"Zona industriale, Modugno BA"},
+{name:"Centro Polivalente Noicattaro (prova)",zone:"Noicattaro",sports:["Basket","Pallavolo","Calcio a 5"],address:"Via Rutigliano, Noicattaro BA"},
+{name:"Beach Arena Polignano (prova)",zone:"Polignano a Mare",sports:["Beach volley","Pallavolo"],address:"Lungomare, Polignano a Mare BA"},
+{name:"Pista Ciclabile Mola (prova)",zone:"Mola di Bari",sports:["Ciclismo","Corsa"],address:"Lungomare, Mola di Bari BA"}];
+function mapsUrl(m){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((m.centre?m.centre+" ":"")+m.place)}
+function distKm(a,b){if(!ZONES[a]||!ZONES[b])return null;const R=6371,t=x=>x*Math.PI/180,dLa=t(ZONES[b][0]-ZONES[a][0]),dLo=t(ZONES[b][1]-ZONES[a][1]);const h=Math.sin(dLa/2)**2+Math.cos(t(ZONES[a][0]))*Math.cos(t(ZONES[b][0]))*Math.sin(dLo/2)**2;return Math.round(R*2*Math.asin(Math.sqrt(h))*10)/10}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function future(days,hour){const d=new Date();d.setDate(d.getDate()+days);d.setHours(hour,0,0,0);return d.toISOString().slice(0,16)}
+function seed(){return {matches:[
+{id:"m1",organizer:"Gianmarco (prova)",sport:"Calcio a 5",title:"Calcetto del giovedì",place:"Via dello Sport, Triggiano BA",zone:"Triggiano",centre:"Centro Sportivo Comunale Triggiano (prova)",mode:"fissa",when:future(3,20),day:"",fascia:"",max:10,level:"Tutti",notes:"Portare maglia chiara e scura.",requests:[
+{id:"r1",name:"Luca (prova)",availType:"oraria",from:"19:30",to:"21:30",day:"",fascia:"",msg:"",status:"accettata"},
+{id:"r2",name:"Marco (prova)",availType:"giornaliera",from:"",to:"",day:future(3,0).slice(0,10),fascia:"Sera",msg:"Confermo in giornata",status:"in attesa"}]},
+{id:"m2",organizer:"Sara (prova)",sport:"Padel",title:"Padel pomeridiano",place:"Lungomare, Bari BA",zone:"Bari centro/Murat",centre:"Circolo Padel Bari Murat (prova)",mode:"giornata",when:"",day:future(5,0).slice(0,10),fascia:"Pomeriggio",max:4,level:"Intermedio",notes:"Orario esatto da concordare tra accettati.",requests:[]},
+{id:"m3",organizer:"Gianmarco (prova)",sport:"Basket",title:"Basket 3 contro 3",place:"Zona sportiva, Triggiano BA",zone:"Triggiano",centre:"Palazzetto dello Sport Triggiano (prova)",mode:"fissa",when:future(6,18),day:"",fascia:"",max:6,level:"Tutti",notes:"",requests:[]}
+]}}
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){state=seed()}
+let selectedId=state.matches[0]?.id||"";
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function show(text,ok=true){const m=$("msg");m.textContent=text;m.className=ok?"ok":"err";m.scrollIntoView&&m.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function accepted(m){return m.requests.filter(r=>r.status==="accettata")}
+function waiting(m){return m.requests.filter(r=>r.status==="lista d'attesa")}
+function spots(m){return Math.max(0,m.max-accepted(m).length)}
+function whenText(m){if(m.mode==="fissa"){const d=new Date(m.when);return isNaN(d)?m.when:d.toLocaleString("it-IT",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}const d=new Date(m.day+"T12:00");return (isNaN(d)?m.day:d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}))+" — "+m.fascia}
+function availText(r){return r.availType==="oraria"?("Disponibilità oraria: "+r.from+"–"+r.to):("Disponibilità giornaliera: "+r.day+" ("+r.fascia+")")}
+function render(){
+ const sports=[...new Set(state.matches.map(m=>m.sport))].sort();
+ const cur=$("filterSport").value;
+ $("filterSport").innerHTML='<option value="">Tutti gli sport</option>'+sports.map(s=>`<option ${s===cur?"selected":""}>${esc(s)}</option>`).join("");
+ const q=$("search").value.trim().toLowerCase(), f=$("filterSport").value, z=$("filterZone").value, my=$("myZone").value;
+ let list=state.matches.filter(m=>(!f||m.sport===f)&&(!z||m.zone===z)&&(!q||(m.sport+" "+m.title+" "+m.place+" "+(m.zone||"")+" "+(m.centre||"")+" "+m.organizer).toLowerCase().includes(q)));
+ if($("sortDist").checked&&my)list=[...list].sort((a,b)=>(distKm(my,a.zone)??999)-(distKm(my,b.zone)??999));
+ $("matches").innerHTML=list.length?list.map(m=>`<article class="match" data-match="${m.id}">
+ <span class="badge">${esc(m.sport)}</span> <span class="badge ${spots(m)?"":"full"}">${spots(m)?spots(m)+" posti rimasti":"Piena — lista d'attesa"}</span>
+ <h3>${esc(m.title)}</h3><div class="meta">📍 ${esc(m.centre?m.centre+" — ":"")}${esc(m.place)} · Zona: ${esc(m.zone||"—")}${distKm(my,m.zone)!=null?" · circa "+distKm(my,m.zone)+" km dalla tua zona (indicativo)":""}<br>🗓️ ${esc(whenText(m))}<br>🧑 Organizzatore: ${esc(m.organizer)} · Livello: ${esc(m.level)}<br>
+ <span class="spots">${accepted(m).length}/${m.max}</span> partecipanti accettati${waiting(m).length?" · "+waiting(m).length+" in lista d'attesa":""}
+ ${m.notes?"<br>📝 "+esc(m.notes):""}</div>
+ <h3>Partecipanti accettati</h3>${accepted(m).length?"<ul>"+accepted(m).map(r=>`<li>${esc(r.name)} <span class="muted">(${esc(availText(r))})</span></li>`).join("")+"</ul>":"<p class='muted'>Ancora nessuno: la prima richiesta deve essere accettata dall'organizzatore.</p>"}
+ <div class="actions"><button type="button" class="small" data-join="${m.id}">Partecipa</button><a href="${mapsUrl(m)}" target="_blank" rel="noopener"><button type="button" class="small secondary">Apri in Google Maps</button></a></div></article>`).join("")
+ :"<p class='muted'>Nessuna partita trovata. Creane una o cambia ricerca.</p>";
+ document.querySelectorAll("[data-join]").forEach(b=>b.onclick=()=>{selectedId=b.dataset.join;renderJoin();const jc=$("joinCard");jc.scrollIntoView&&jc.scrollIntoView({behavior:"smooth"})});
+ renderJoin();renderOrganizer();
+}
+function renderJoin(){const m=state.matches.find(x=>x.id===selectedId);
+ $("joinInfo").textContent=m?("Partita scelta: "+m.sport+" — "+m.title+" ("+whenText(m)+"). Posti rimasti: "+spots(m)+"."):"Scegli “Partecipa” su una partita.";
+ $("joinBtn").disabled=!m;
+}
+function renderOrganizer(){
+ const name=$("orgFilter").value.trim().toLowerCase();
+ const mine=state.matches.filter(m=>!name||m.organizer.toLowerCase()===name);
+ $("organizer").innerHTML=mine.length?mine.map(m=>{
+  const pend=m.requests.filter(r=>r.status==="in attesa"||r.status==="lista d'attesa");
+  return `<div class="match"><h3>${esc(m.sport)} — ${esc(m.title)}</h3>
+  <div class="meta">${esc(whenText(m))} · ${accepted(m).length}/${m.max} accettati · ${spots(m)} posti rimasti</div>
+  ${pend.length?pend.map(r=>`<div class="req"><strong>${esc(r.name)}</strong> <span class="badge ${r.status==="lista d'attesa"?"wait":""}">${esc(r.status)}</span><br>
+   <span class="muted">${esc(availText(r))}${r.msg?" · "+esc(r.msg):""}</span>
+   <div class="actions"><button type="button" class="small" data-accept="${m.id}:${r.id}" ${spots(m)?"":"disabled"}>Accetta</button>
+   <button type="button" class="small danger" data-reject="${m.id}:${r.id}">Rifiuta</button></div>
+   ${spots(m)?"":"<p class='muted'>Partita piena: puoi accettare solo se si libera un posto.</p>"}</div>`).join("")
+   :"<p class='muted'>Nessuna richiesta in attesa.</p>"}
+  ${accepted(m).length?"<h3>Accettati</h3>"+accepted(m).map(r=>`<div class="req"><strong>${esc(r.name)}</strong><div class="actions"><button type="button" class="small danger" data-remove="${m.id}:${r.id}">Rimuovi e libera posto</button></div></div>`).join(""):""}
+  </div>`}).join(""):"<p class='muted'>Nessuna partita per questo organizzatore.</p>";
+ const bind=(attr,fn)=>document.querySelectorAll("["+attr+"]").forEach(b=>b.onclick=()=>{const [mid,rid]=b.getAttribute(attr).split(":");fn(mid,rid)});
+ bind("data-accept",(mid,rid)=>decide(mid,rid,"accettata"));
+ bind("data-reject",(mid,rid)=>decide(mid,rid,"rifiutata"));
+ bind("data-remove",(mid,rid)=>decide(mid,rid,"rifiutata"));
+}
+function decide(mid,rid,status){
+ const m=state.matches.find(x=>x.id===mid), r=m?.requests.find(x=>x.id===rid); if(!m||!r)return;
+ if(status==="accettata"&&spots(m)<=0){show("Partita piena: non puoi accettare oltre il numero massimo di "+m.max+" persone.",false);return}
+ r.status=status;save();render();
+ show(status==="accettata"?("Richiesta di "+r.name+" accettata. Posti rimasti: "+spots(m)+"."):("Richiesta di "+r.name+" rifiutata/rimossa. Posti rimasti: "+spots(m)+"."));
+}
+$("mode").onchange=()=>{const fixed=$("mode").value==="fissa";$("fixedBox").classList.toggle("hidden",!fixed);$("dayBox").classList.toggle("hidden",fixed)};
+$("availType").onchange=()=>{const t=$("availType").value==="oraria";$("availTime").classList.toggle("hidden",!t);$("availDay").classList.toggle("hidden",t)};
+$("search").oninput=render;$("filterSport").onchange=render;$("orgFilter").oninput=renderOrganizer;
+$("createBtn").onclick=()=>{
+ const sport=$("sport").value==="Altro"?$("sportCustom").value.trim():$("sport").value;
+ const m={id:uid(),organizer:$("org").value.trim(),sport,title:$("title").value.trim(),place:$("place").value.trim(),mode:$("mode").value,
+ zone:$("zone").value,centre:$("centre").value,when:$("when").value,day:$("day").value,fascia:$("fascia").value,max:Number($("max").value),level:$("level").value,notes:$("notes").value.trim(),requests:[]};
+ const missing=[];if(!m.organizer)missing.push("nome organizzatore");if(!m.sport)missing.push("sport");if(!m.title)missing.push("titolo");if(!m.place)missing.push("luogo");if(!m.zone)missing.push("zona");
+ if(m.mode==="fissa"&&!m.when)missing.push("data e ora");if(m.mode==="giornata"&&!m.day)missing.push("giorno");
+ if(!Number.isInteger(m.max)||m.max<2||m.max>100)missing.push("numero massimo persone tra 2 e 100");
+ if(missing.length){show("Manca o non va bene: "+missing.join(", ")+". Correggi e riprova.",false);return}
+ state.matches.unshift(m);selectedId=m.id;$("orgFilter").value=m.organizer;save();render();
+ show("Partita creata: "+m.sport+" — "+m.title+". Ora i partecipanti possono chiedere di partecipare; tu accetti o rifiuti dal pannello organizzatore.");
+};
+$("joinBtn").onclick=()=>{
+ const m=state.matches.find(x=>x.id===selectedId);if(!m){show("Scegli prima una partita.",false);return}
+ const r={id:uid(),name:$("pname").value.trim(),availType:$("availType").value,from:$("from").value,to:$("to").value,day:$("pday").value,fascia:$("pfascia").value,msg:$("pmsg").value.trim(),status:"in attesa"};
+ const missing=[];if(!r.name)missing.push("il tuo nome");
+ if(r.availType==="oraria"&&(!r.from||!r.to||r.from>=r.to))missing.push("disponibilità oraria valida (dalle prima delle alle)");
+ if(r.availType==="giornaliera"&&!r.day)missing.push("giorno disponibile");
+ if(missing.length){show("Manca o non va bene: "+missing.join(", ")+".",false);return}
+ if(m.requests.some(x=>x.name.toLowerCase()===r.name.toLowerCase()&&x.status!=="rifiutata")){show("Hai già una richiesta attiva per questa partita con questo nome.",false);return}
+ if(spots(m)<=0)r.status="lista d'attesa";
+ m.requests.push(r);save();render();
+ show(r.status==="lista d'attesa"?("Partita piena: sei in lista d'attesa. L'organizzatore potrà accettarti se si libera un posto.")
+ :("Richiesta inviata a "+m.organizer+": resta in attesa finché l'organizzatore non la accetta."));
+};
+$("resetBtn").onclick=()=>{if(!confirm("Ripristinare le partite di esempio? Quelle salvate in questo browser verranno cancellate."))return;state=seed();selectedId=state.matches[0].id;save();render();show("Esempi ripristinati.")};
+function fillZones(){const opts=Object.keys(ZONES).map(z=>`<option>${esc(z)}</option>`).join("");$("zone").innerHTML=opts;$("myZone").innerHTML='<option value="">Non indicata</option>'+opts;$("filterZone").innerHTML='<option value="">Tutte le zone</option>'+opts}
+function fillCentres(){const sport=$("sport").value;const list=CENTRES.filter(c=>c.sports.includes(sport));const others=CENTRES.filter(c=>!c.sports.includes(sport));
+ $("centre").innerHTML='<option value="">— Luogo libero / altro —</option>'+(list.length?'<optgroup label="Consigliati per '+esc(sport)+'">'+list.map(c=>`<option>${esc(c.name)}</option>`).join("")+"</optgroup>":"")+'<optgroup label="Altri centri">'+others.map(c=>`<option>${esc(c.name)}</option>`).join("")+"</optgroup>"}
+$("sport").onchange=fillCentres;
+$("centre").onchange=()=>{const c=CENTRES.find(x=>x.name===$("centre").value);if(c){$("zone").value=c.zone;$("place").value=c.address;$("centreInfo").innerHTML='Sport in questo centro: '+esc(c.sports.join(", "))+' · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.name+" "+c.address)+'">Apri in Google Maps</a>'}else $("centreInfo").textContent=""};
+$("filterZone").onchange=render;$("myZone").onchange=render;$("sortDist").onchange=render;
+fillZones();fillCentres();save();render();
+</script>
+</body>
+</html>

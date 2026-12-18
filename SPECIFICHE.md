@@ -1,0 +1,52 @@
+# Specifiche — Sport
+
+## Obiettivo
+App semplice per organizzare partite di tutti gli sport, pensata per essere usata da telefono.
+
+## Ruoli
+- **Organizzatore**: crea la partita, decide il numero massimo di persone, accetta o rifiuta le richieste, rimuove un accettato liberando il posto.
+- **Partecipante**: cerca una partita, invia richiesta con la propria disponibilità, aspetta l'accettazione.
+
+## Creazione partita
+Campi obbligatori: nome organizzatore, sport (elenco + altro sport libero), titolo, luogo, quando, numero massimo persone (2–100).
+Quando, due modi:
+1. **Data e ora fisse**.
+2. **Disponibilità giornaliera**: giorno + fascia (mattina/pomeriggio/sera/tutto il giorno/da concordare), orario esatto da concordare.
+Facoltativi: livello, note.
+
+## Richiesta di partecipazione
+Campi obbligatori: nome, disponibilità:
+1. **Oraria**: dalle–alle, con dalle prima delle alle.
+2. **Giornaliera**: giorno + fascia.
+Facoltativo: messaggio all'organizzatore.
+Regole:
+- Una sola richiesta attiva per nome nella stessa partita.
+- La richiesta nasce **in attesa**; non si entra automaticamente.
+- Se i posti accettati hanno raggiunto il massimo, la richiesta nasce in **lista d'attesa**.
+
+## Accettazione
+- Solo l'organizzatore accetta/rifiuta dal pannello organizzatore.
+- Non si può accettare oltre il numero massimo.
+- Rimuovere un accettato libera un posto; l'organizzatore può poi accettare dalla lista d'attesa (nessuna promozione automatica senza sua scelta).
+
+## Visualizzazione
+- Elenco partite con ricerca e filtro per sport.
+- Per ogni partita: sport, titolo, luogo, quando, organizzatore, livello, note, accettati/massimo, posti rimasti, lista d'attesa, nomi accettati con disponibilità.
+
+## Dati e limiti demo
+- Solo dati di prova in `localStorage`; pulsante ripristina esempi con conferma.
+- Nessun login/password/server/notifiche/pagamenti. Uso vero = fase successiva con approvazione e costi dichiarati.
+
+## Zone e centri sportivi
+- Ogni partita ha una **zona** obbligatoria e può indicare un **centro sportivo**.
+- Centri demo con sport praticabili, zona e indirizzo di prova; nella creazione, i centri adatti allo sport scelto sono consigliati per primi.
+- Ricerca/filtri: testo, sport, zona; ordinamento facoltativo per distanza dalla zona dell'utente.
+- Distanza demo: calcolo indicativo tra coordinate approssimative delle zone, senza API key, senza geolocalizzazione e senza spese. Non promettere tempi di percorrenza.
+- Google Maps: apertura tramite link pubblico `google.com/maps/search/?api=1&query=...`, nessuna chiave API nel codice.
+
+## Preparazione Google Maps API (solo se approvata)
+Da valutare solo con sì di Gianmarco dopo costi aggiornati verificati sui listini Google:
+- Places API per cercare centri sportivi reali e autocompletamento indirizzi.
+- Geocoding per coordinate precise; Routes/Distance Matrix per distanza e tempo reali.
+- Servono account Google Cloud, fatturazione attiva, chiave API limitata al dominio, quote e avvisi di spesa.
+- Alternative senza spese: link Maps pubblico (già usato), elenco centri curato a mano, OpenStreetMap.
