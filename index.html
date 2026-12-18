@@ -20,6 +20,11 @@ button.secondary{background:#e8f2e9;color:var(--green2)}button.danger{background
 #msg{white-space:pre-wrap;border-radius:12px;padding:12px;margin-bottom:18px;display:none}#msg.ok{display:block;background:#e8f7ec}#msg.err{display:block;background:#fdecea;color:var(--bad)}
 ul{padding-left:20px}.req{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.toolbar{display:grid;grid-template-columns:1fr 200px;gap:10px}@media(max-width:520px){.toolbar{grid-template-columns:1fr}}
 .hidden{display:none!important}.spots{font-size:20px;font-weight:800;color:var(--green2)}
+.sportGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sportBtn{background:#fff;color:var(--ink);border:2px solid var(--line);text-align:left;padding:14px;line-height:1.35}
+.sportBtn:hover{background:#eef6ef;border-color:var(--green)}
+.sportBtn.selected{background:#e8f7ec;border-color:var(--green);box-shadow:0 0 0 2px rgba(20,122,61,.18)}
+.sportBtn .icon{font-size:28px;display:block}.sportBtn .name{font-size:17px}.sportBtn .counts{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -55,9 +60,13 @@ ul{padding-left:20px}.req{border:1px solid var(--line);border-radius:12px;paddin
 </section>
 <section>
 <div class="card">
-<h2>🏟️ Partite disponibili</h2>
-<div class="toolbar"><input id="search" placeholder="Cerca sport, luogo, centro o organizzatore" aria-label="Cerca partite">
-<select id="filterSport" aria-label="Filtra per sport"><option value="">Tutti gli sport</option></select></div>
+<h2>🏅 Scegli lo sport</h2>
+<p class="muted">Partite e richieste sono divise per sport: scegli uno sport per vedere solo le sue partite e le sue richieste.</p>
+<div id="sportHub" class="sportGrid"></div>
+</div>
+<div class="card">
+<h2 id="matchesTitle">🏟️ Partite disponibili</h2>
+<div class="toolbar"><input id="search" placeholder="Cerca luogo, centro o organizzatore in questo sport" aria-label="Cerca partite"></div>
 <div class="row" style="margin-top:10px"><div><label for="filterZone">Zona</label><select id="filterZone"><option value="">Tutte le zone</option></select></div>
 <div><label for="myZone">La mia zona (per la distanza)</label><select id="myZone"></select></div></div>
 <label style="font-weight:500"><input type="checkbox" id="sortDist" style="width:auto"> Ordina per distanza dalla mia zona</label>
@@ -77,7 +86,7 @@ ul{padding-left:20px}.req{border:1px solid var(--line);border-radius:12px;paddin
 <p class="muted">La richiesta resta “in attesa” finché l'organizzatore non la accetta. Se la partita è piena vai in lista d'attesa.</p>
 </div>
 <div class="card">
-<h2>🧑‍⚖️ Pannello organizzatore</h2>
+<h2 id="organizerTitle">🧑‍⚖️ Pannello organizzatore</h2>
 <p class="muted">Qui l'organizzatore accetta o rifiuta le richieste. Nella demo non c'è password: chi apre questa pagina può usarlo.</p>
 <label for="orgFilter">Nome organizzatore</label><input id="orgFilter" value="Gianmarco (prova)">
 <div id="organizer"></div>
@@ -114,6 +123,8 @@ function seed(){return {matches:[
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){state=seed()}
 let selectedId=state.matches[0]?.id||"";
+let selectedSport="";
+const SPORT_ICONS={"Calcio a 5":"⚽","Calcio":"⚽","Basket":"🏀","Pallavolo":"🏐","Tennis":"🎾","Padel":"🎾","Beach volley":"🏖️","Corsa":"🏃","Ciclismo":"🚴","Altro":"🏅"};
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
 function show(text,ok=true){const m=$("msg");m.textContent=text;m.className=ok?"ok":"err";m.scrollIntoView&&m.scrollIntoView({behavior:"smooth",block:"nearest"})}
 function accepted(m){return m.requests.filter(r=>r.status==="accettata")}
@@ -121,12 +132,28 @@ function waiting(m){return m.requests.filter(r=>r.status==="lista d'attesa")}
 function spots(m){return Math.max(0,m.max-accepted(m).length)}
 function whenText(m){if(m.mode==="fissa"){const d=new Date(m.when);return isNaN(d)?m.when:d.toLocaleString("it-IT",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}const d=new Date(m.day+"T12:00");return (isNaN(d)?m.day:d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}))+" — "+m.fascia}
 function availText(r){return r.availType==="oraria"?("Disponibilità oraria: "+r.from+"–"+r.to):("Disponibilità giornaliera: "+r.day+" ("+r.fascia+")")}
+function sportList(){return [...new Set([...Object.keys(SPORT_ICONS).filter(x=>x!=="Altro"),...state.matches.map(m=>m.sport)])]}
+function renderSportHub(){
+ $("sportHub").innerHTML=sportList().map(sp=>{
+  const ms=state.matches.filter(m=>m.sport===sp);
+  const free=ms.reduce((n,m)=>n+spots(m),0);
+  const pend=ms.reduce((n,m)=>n+m.requests.filter(r=>r.status==="in attesa"||r.status==="lista d'attesa").length,0);
+  return `<button type="button" class="sportBtn ${sp===selectedSport?"selected":""}" data-sport="${esc(sp)}" aria-pressed="${sp===selectedSport}">
+  <span class="icon">${SPORT_ICONS[sp]||"🏅"}</span><span class="name">${esc(sp)}</span>
+  <span class="counts">${ms.length} ${ms.length===1?"partita":"partite"} · ${free} posti liberi · ${pend} richieste in attesa</span></button>`}).join("");
+ document.querySelectorAll("[data-sport]").forEach(b=>b.onclick=()=>selectSport(b.dataset.sport));
+}
+function selectSport(sp){
+ selectedSport=sp;
+ if([...$("sport").options].some(o=>o.value===sp||o.text===sp)){$("sport").value=sp;fillCentres()}
+ const first=state.matches.find(m=>m.sport===sp); if(first)selectedId=first.id;
+ render();
+}
 function render(){
- const sports=[...new Set(state.matches.map(m=>m.sport))].sort();
- const cur=$("filterSport").value;
- $("filterSport").innerHTML='<option value="">Tutti gli sport</option>'+sports.map(s=>`<option ${s===cur?"selected":""}>${esc(s)}</option>`).join("");
- const q=$("search").value.trim().toLowerCase(), f=$("filterSport").value, z=$("filterZone").value, my=$("myZone").value;
- let list=state.matches.filter(m=>(!f||m.sport===f)&&(!z||m.zone===z)&&(!q||(m.sport+" "+m.title+" "+m.place+" "+(m.zone||"")+" "+(m.centre||"")+" "+m.organizer).toLowerCase().includes(q)));
+ renderSportHub();
+ $("matchesTitle").textContent=selectedSport?("🏟️ Partite di "+selectedSport):"🏟️ Partite disponibili";
+ const q=$("search").value.trim().toLowerCase(), z=$("filterZone").value, my=$("myZone").value;
+ let list=!selectedSport?[]:state.matches.filter(m=>m.sport===selectedSport&&(!z||m.zone===z)&&(!q||(m.title+" "+m.place+" "+(m.zone||"")+" "+(m.centre||"")+" "+m.organizer).toLowerCase().includes(q)));
  if($("sortDist").checked&&my)list=[...list].sort((a,b)=>(distKm(my,a.zone)??999)-(distKm(my,b.zone)??999));
  $("matches").innerHTML=list.length?list.map(m=>`<article class="match" data-match="${m.id}">
  <span class="badge">${esc(m.sport)}</span> <span class="badge ${spots(m)?"":"full"}">${spots(m)?spots(m)+" posti rimasti":"Piena — lista d'attesa"}</span>
@@ -135,7 +162,7 @@ function render(){
  ${m.notes?"<br>📝 "+esc(m.notes):""}</div>
  <h3>Partecipanti accettati</h3>${accepted(m).length?"<ul>"+accepted(m).map(r=>`<li>${esc(r.name)} <span class="muted">(${esc(availText(r))})</span></li>`).join("")+"</ul>":"<p class='muted'>Ancora nessuno: la prima richiesta deve essere accettata dall'organizzatore.</p>"}
  <div class="actions"><button type="button" class="small" data-join="${m.id}">Partecipa</button><a href="${mapsUrl(m)}" target="_blank" rel="noopener"><button type="button" class="small secondary">Apri in Google Maps</button></a></div></article>`).join("")
- :"<p class='muted'>Nessuna partita trovata. Creane una o cambia ricerca.</p>";
+ :(!selectedSport?"<p class='muted'>👆 Scegli prima uno sport qui sopra: vedrai solo le partite e le richieste di quello sport.</p>":"<p class='muted'>Nessuna partita di "+esc(selectedSport)+" trovata. Creane una o cambia ricerca/zona.</p>");
  document.querySelectorAll("[data-join]").forEach(b=>b.onclick=()=>{selectedId=b.dataset.join;renderJoin();const jc=$("joinCard");jc.scrollIntoView&&jc.scrollIntoView({behavior:"smooth"})});
  renderJoin();renderOrganizer();
 }
@@ -144,8 +171,10 @@ function renderJoin(){const m=state.matches.find(x=>x.id===selectedId);
  $("joinBtn").disabled=!m;
 }
 function renderOrganizer(){
+ $("organizerTitle").textContent=selectedSport?("🧑‍⚖️ Pannello organizzatore — "+selectedSport):"🧑‍⚖️ Pannello organizzatore";
+ if(!selectedSport){$("organizer").innerHTML="<p class='muted'>Scegli uno sport qui sopra per vedere le richieste da accettare o rifiutare.</p>";return}
  const name=$("orgFilter").value.trim().toLowerCase();
- const mine=state.matches.filter(m=>!name||m.organizer.toLowerCase()===name);
+ const mine=state.matches.filter(m=>m.sport===selectedSport&&(!name||m.organizer.toLowerCase()===name));
  $("organizer").innerHTML=mine.length?mine.map(m=>{
   const pend=m.requests.filter(r=>r.status==="in attesa"||r.status==="lista d'attesa");
   return `<div class="match"><h3>${esc(m.sport)} — ${esc(m.title)}</h3>
@@ -157,7 +186,7 @@ function renderOrganizer(){
    ${spots(m)?"":"<p class='muted'>Partita piena: puoi accettare solo se si libera un posto.</p>"}</div>`).join("")
    :"<p class='muted'>Nessuna richiesta in attesa.</p>"}
   ${accepted(m).length?"<h3>Accettati</h3>"+accepted(m).map(r=>`<div class="req"><strong>${esc(r.name)}</strong><div class="actions"><button type="button" class="small danger" data-remove="${m.id}:${r.id}">Rimuovi e libera posto</button></div></div>`).join(""):""}
-  </div>`}).join(""):"<p class='muted'>Nessuna partita per questo organizzatore.</p>";
+  </div>`}).join(""):"<p class='muted'>Nessuna partita di "+esc(selectedSport)+" per questo organizzatore.</p>";
  const bind=(attr,fn)=>document.querySelectorAll("["+attr+"]").forEach(b=>b.onclick=()=>{const [mid,rid]=b.getAttribute(attr).split(":");fn(mid,rid)});
  bind("data-accept",(mid,rid)=>decide(mid,rid,"accettata"));
  bind("data-reject",(mid,rid)=>decide(mid,rid,"rifiutata"));
@@ -171,7 +200,7 @@ function decide(mid,rid,status){
 }
 $("mode").onchange=()=>{const fixed=$("mode").value==="fissa";$("fixedBox").classList.toggle("hidden",!fixed);$("dayBox").classList.toggle("hidden",fixed)};
 $("availType").onchange=()=>{const t=$("availType").value==="oraria";$("availTime").classList.toggle("hidden",!t);$("availDay").classList.toggle("hidden",t)};
-$("search").oninput=render;$("filterSport").onchange=render;$("orgFilter").oninput=renderOrganizer;
+$("search").oninput=render;$("orgFilter").oninput=renderOrganizer;
 $("createBtn").onclick=()=>{
  const sport=$("sport").value==="Altro"?$("sportCustom").value.trim():$("sport").value;
  const m={id:uid(),organizer:$("org").value.trim(),sport,title:$("title").value.trim(),place:$("place").value.trim(),mode:$("mode").value,
@@ -180,7 +209,7 @@ $("createBtn").onclick=()=>{
  if(m.mode==="fissa"&&!m.when)missing.push("data e ora");if(m.mode==="giornata"&&!m.day)missing.push("giorno");
  if(!Number.isInteger(m.max)||m.max<2||m.max>100)missing.push("numero massimo persone tra 2 e 100");
  if(missing.length){show("Manca o non va bene: "+missing.join(", ")+". Correggi e riprova.",false);return}
- state.matches.unshift(m);selectedId=m.id;$("orgFilter").value=m.organizer;save();render();
+ state.matches.unshift(m);selectedId=m.id;selectedSport=m.sport;$("orgFilter").value=m.organizer;save();render();
  show("Partita creata: "+m.sport+" — "+m.title+". Ora i partecipanti possono chiedere di partecipare; tu accetti o rifiuti dal pannello organizzatore.");
 };
 $("joinBtn").onclick=()=>{
@@ -196,7 +225,7 @@ $("joinBtn").onclick=()=>{
  show(r.status==="lista d'attesa"?("Partita piena: sei in lista d'attesa. L'organizzatore potrà accettarti se si libera un posto.")
  :("Richiesta inviata a "+m.organizer+": resta in attesa finché l'organizzatore non la accetta."));
 };
-$("resetBtn").onclick=()=>{if(!confirm("Ripristinare le partite di esempio? Quelle salvate in questo browser verranno cancellate."))return;state=seed();selectedId=state.matches[0].id;save();render();show("Esempi ripristinati.")};
+$("resetBtn").onclick=()=>{if(!confirm("Ripristinare le partite di esempio? Quelle salvate in questo browser verranno cancellate."))return;state=seed();selectedId=state.matches[0].id;selectedSport="";save();render();show("Esempi ripristinati.")};
 function fillZones(){const opts=Object.keys(ZONES).map(z=>`<option>${esc(z)}</option>`).join("");$("zone").innerHTML=opts;$("myZone").innerHTML='<option value="">Non indicata</option>'+opts;$("filterZone").innerHTML='<option value="">Tutte le zone</option>'+opts}
 function fillCentres(){const sport=$("sport").value;const list=CENTRES.filter(c=>c.sports.includes(sport));const others=CENTRES.filter(c=>!c.sports.includes(sport));
  $("centre").innerHTML='<option value="">— Luogo libero / altro —</option>'+(list.length?'<optgroup label="Consigliati per '+esc(sport)+'">'+list.map(c=>`<option>${esc(c.name)}</option>`).join("")+"</optgroup>":"")+'<optgroup label="Altri centri">'+others.map(c=>`<option>${esc(c.name)}</option>`).join("")+"</optgroup>"}

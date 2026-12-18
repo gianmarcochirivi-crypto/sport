@@ -10,6 +10,7 @@ https://github.com/gianmarcochirivi-crypto/sport
 
 ## Cosa fa
 
+- **Selezione per sport**: partite e richieste non stanno tutte sulla stessa pagina; si sceglie lo sport (con conteggi di partite, posti liberi e richieste in attesa) e si vedono solo quelle di quello sport.
 - L'organizzatore crea una partita: sport, titolo, luogo, data e ora fisse oppure giorno/fascia da concordare, livello, note e **numero massimo di persone**.
 - I partecipanti chiedono di partecipare indicando **disponibilità oraria** oppure **disponibilità giornaliera**.
 - La richiesta resta **in attesa** finché l'organizzatore non la **accetta o rifiuta** dal pannello organizzatore.

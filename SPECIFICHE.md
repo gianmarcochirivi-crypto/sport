@@ -30,7 +30,8 @@ Regole:
 - Rimuovere un accettato libera un posto; l'organizzatore può poi accettare dalla lista d'attesa (nessuna promozione automatica senza sua scelta).
 
 ## Visualizzazione
-- Elenco partite con ricerca e filtro per sport.
+- **Selezione per sport**: schermata/sezione di scelta sport con conteggi (partite, posti liberi, richieste in attesa); partite e pannello organizzatore mostrano solo lo sport scelto, non tutto insieme.
+- Dentro lo sport scelto: ricerca testo e filtro zona.
 - Per ogni partita: sport, titolo, luogo, quando, organizzatore, livello, note, accettati/massimo, posti rimasti, lista d'attesa, nomi accettati con disponibilità.
 
 ## Dati e limiti demo
@@ -40,7 +41,7 @@ Regole:
 ## Zone e centri sportivi
 - Ogni partita ha una **zona** obbligatoria e può indicare un **centro sportivo**.
 - Centri demo con sport praticabili, zona e indirizzo di prova; nella creazione, i centri adatti allo sport scelto sono consigliati per primi.
-- Ricerca/filtri: testo, sport, zona; ordinamento facoltativo per distanza dalla zona dell'utente.
+- Ricerca/filtri: selezione sport, poi testo e zona dentro lo sport; ordinamento facoltativo per distanza dalla zona dell'utente.
 - Distanza demo: calcolo indicativo tra coordinate approssimative delle zone, senza API key, senza geolocalizzazione e senza spese. Non promettere tempi di percorrenza.
 - Google Maps: apertura tramite link pubblico `google.com/maps/search/?api=1&query=...`, nessuna chiave API nel codice.
 

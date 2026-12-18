@@ -19,4 +19,5 @@ https://gianmarcochirivi-crypto.github.io/sport/
 2. Notifiche all'organizzatore per nuove richieste e al partecipante per accettazione/rifiuto.
 3. Mappa/luogo, chat partita, squadre/ruoli in campo, quota campo e pagamenti.
 4. Calendario personale e promemoria partita.
+- 2026-12-18: selezione per sport con conteggi; partite e richieste organizzatore divise per sport scelto, non tutte sulla stessa pagina.
 - 2026-12-18: aggiunte zone, centri sportivi demo per sport, filtro/ordinamento distanza indicativa e apertura Google Maps senza API key/spese. API Maps reali solo dopo approvazione con costi verificati.
