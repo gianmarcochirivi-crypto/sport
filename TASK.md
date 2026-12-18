@@ -71,3 +71,16 @@ Principio: **l'organizzatore decide e accetta; il partecipante chiede e dichiara
 1 Scegliere dati condivisi/login (Firebase/Supabase/server, costi prima) → 2 login vero e permessi server → 3 privacy/sicurezza/stati → 4 notifiche → 5 Maps vera centri sportivi → 6 Le mie partite/calendario/squadre → 7 pagamenti quota → 8 moderazione/reputazione → 9 prova vera tra telefoni diversi e rifiniture.
 
 Residui noti: dati solo nel browser, nessun login, richieste non condivise tra dispositivi, centri sportivi demo, distanze indicative, nessuna notifica, nessun pagamento/moderazione.
+
+### Sistema punteggio organizzatori (proposta da approvare, non implementare)
+Obiettivo: aiutare l'organizzatore a decidere chi accettare e ridurre no-show/comportamenti scorretti, senza trasformarlo in una classifica punitiva pubblica.
+
+- **Chi valuta:** solo l'organizzatore della partita, dopo la partita giocata, solo partecipanti accettati/presenti o assenti senza preavviso. Una valutazione per partecipante per partita, modificabile entro 48 ore con motivo.
+- **Criteri separati, scala 1-5:** presenza/affidabilità, puntualità, comportamento/correttezza, livello sportivo rispetto a quello dichiarato. Il livello serve a equilibrare squadre/partite, non è un giudizio morale e va mostrato separato.
+- **Fatti prima dei voti:** presente, assente con preavviso, assente senza preavviso (no-show), arrivato in ritardo, quota pagata/non pagata se prevista. I fatti pesano più delle opinioni.
+- **Media e storico:** media per criterio, numero valutazioni, ultime partite, percentuale presenze/no-show. Con poche valutazioni mostrare «poche partite, dato non affidabile» invece di una media secca. Valutazioni vecchie pesano meno nel tempo.
+- **Visibilità:** partecipante vede le proprie medie e può contestare fatti errati; organizzatore vede punteggio/storico quando riceve una richiesta; altri partecipanti vedono solo livello e affidabilità sintetica se Gianmarco approva, mai commenti privati/telefoni. Commenti liberi solo privati all'organizzatore/moderazione, con filtro insulti.
+- **Anti-abuso:** niente valutazioni a chi non era accettato, niente auto-valutazione, un voto per partita, controllo account duplicati, segnalazione valutazioni vendicative, moderazione e annullamento voti abusivi, niente scambio voti tra organizzatori senza partita reale verificata.
+- **Conseguenze su accettazione:** punteggio aiuta l'organizzatore ma non accetta/rifiuta automaticamente: resta lui a decidere numero massimo e richieste. Possibili soglie approvate da Gianmarco: avviso «2 no-show recenti», priorità lista attesa a chi è affidabile, richiesta conferma extra, esclusione temporanea solo dopo fatti ripetuti e possibilità di replica.
+- **Recensioni organizzatore:** anche partecipanti possono valutare organizzazione, puntualità, luogo/campo e correttezza, con stesse regole anti-abuso e visibilità sintetica.
+- **Privacy:** punteggi sono dati personali: informativa, consenso, cancellazione account, esportazione, conservazione limitata, niente punteggi reali in repository pubblica/esempi.
