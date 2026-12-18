@@ -56,3 +56,6 @@ Selezione ed eventi hanno sfondi originali CSS leggeri dedicati a ogni sport (ca
 
 ## Anteprima nuovi stili (2026-12-18)
 Pagina `stili.html` con 3 varianti premium da provare sulla stessa app: Nero Premium (`?style=nero`), Bianco Minimal (`?style=chiaro`), Blu Notte (`?style=blu`). Selettore stile anche in alto nell'app; la scelta resta salvata in quel browser, `?style=attuale` torna allo stile corrente. Cambia solo l'aspetto, nessuna funzione modificata.
+
+## Stile predefinito 01 Nero Oro (2026-12-18)
+Scelto da Gianmarco lo stile **01 nero oro lusso editoriale** come predefinito (`?style=oro`): fondo nero, accenti oro, titoli serif editoriali. Le altre varianti restano selezionabili dal menu Stile in alto. Funzioni invariate: selezione sport prima, pagina eventi/Partecipa, calendario prenotazioni, punteggio e sponsor.

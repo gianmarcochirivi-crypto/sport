@@ -74,7 +74,7 @@ input,select,textarea{border-radius:12px;border-color:#cbd5e1;padding:12px}input
 @media(max-width:640px){.calGrid{grid-template-columns:repeat(7,minmax(42px,1fr));gap:5px}.calDay{min-height:68px;padding:7px;font-size:13px}.card{padding:16px}header{padding:26px 16px}}
 @media(min-width:641px) and (max-width:1024px){.sportGrid{grid-template-columns:repeat(3,1fr)}}
 
-/* Anteprima nuovi stili premium selezionabili (?style=nero|chiaro|blu) */
+/* Stili premium selezionabili (?style=oro|attuale|nero|chiaro|blu); predefinito: 01 Nero Oro Lusso */
 .styleSwitch{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
 .styleSwitch span{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
 .styleSwitch a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(255,255,255,.10)}
@@ -132,20 +132,70 @@ html[data-style="blu"] .calDay.selected{background:#e0f2fe;box-shadow:0 0 0 3px 
 html[data-style="blu"] .spots,html[data-style="blu"] .score{color:#0369a1}
 html[data-style="blu"] .sportBtn{border-radius:16px}
 
+/* 01 Nero Oro Lusso editoriale — stile predefinito scelto da Gianmarco */
+html[data-style="oro"] body{background:radial-gradient(900px 420px at 85% -80px,rgba(201,162,39,.20),transparent 60%),linear-gradient(180deg,#0b0906,#080706 420px,#0d0b08);color:#f3ead8}
+html[data-style="oro"] header{background:linear-gradient(120deg,#050403,#171208 58%,#241a08);border-bottom:1px solid #c9a227;padding:40px 18px 30px}
+html[data-style="oro"] header h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#e9cf87}
+html[data-style="oro"] header p{color:#d8c9a3;font-family:Georgia,"Times New Roman",serif;font-size:18px;font-style:italic}
+html[data-style="oro"] .styleSwitch span{color:#c9a227;letter-spacing:.18em}
+html[data-style="oro"] .styleSwitch a{color:#e9cf87;border-color:rgba(201,162,39,.55);background:rgba(201,162,39,.06);border-radius:2px;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+html[data-style="oro"] .styleSwitch a:hover{background:rgba(201,162,39,.18)}
+html[data-style="oro"] .styleSwitch a[aria-current="true"]{background:linear-gradient(135deg,#e5c76b,#b8860b);color:#171106;border-color:#e5c76b}
+html[data-style="oro"] .card{background:linear-gradient(180deg,#15110b,#100d09);border:1px solid rgba(201,162,39,.34);color:#f3ead8;border-radius:6px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+html[data-style="oro"] h2,html[data-style="oro"] h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:.03em;color:#f0dfae}
+html[data-style="oro"] .muted,html[data-style="oro"] .calDay small{color:#c9b992}
+html[data-style="oro"] button{background:linear-gradient(135deg,#ecd28a,#c9a227 55%,#9a7414);color:#1a1205;border-radius:3px;text-transform:uppercase;letter-spacing:.05em;font-size:14px}
+html[data-style="oro"] button:hover{background:linear-gradient(135deg,#f4e2a4,#d9b545 55%,#b8860b)}
+html[data-style="oro"] button.secondary{background:transparent;color:#e9cf87;border:1px solid rgba(201,162,39,.65)}
+html[data-style="oro"] button.secondary:hover{background:rgba(201,162,39,.14)}
+html[data-style="oro"] button.danger{background:#2b1111;color:#f0a8a8;border:1px solid #7f2d2d}
+html[data-style="oro"] input,html[data-style="oro"] select,html[data-style="oro"] textarea{background:#0d0b08;color:#f3ead8;border-color:#57451d;border-radius:3px}
+html[data-style="oro"] input:focus,html[data-style="oro"] select:focus,html[data-style="oro"] textarea:focus{outline-color:rgba(201,162,39,.35);border-color:#c9a227}
+html[data-style="oro"] .badge{background:rgba(201,162,39,.16);color:#ecd28a;border:1px solid rgba(201,162,39,.4)}
+html[data-style="oro"] .badge.full{background:#2b1111;color:#f0a8a8}html[data-style="oro"] .badge.wait{background:#2a2110;color:#ecd28a}
+html[data-style="oro"] .pill{background:#1d170d;color:#f3ead8;border:1px solid rgba(201,162,39,.3)}
+html[data-style="oro"] .notice{background:#211a0d;border-color:#8a6d1f;color:#f0dfae;border-radius:4px}
+html[data-style="oro"] .guide{background:#14110b;border-color:rgba(201,162,39,.45);color:#e8dcc0;border-radius:4px}
+html[data-style="oro"] #msg.ok{background:#1c2a16;color:#d9eec8}html[data-style="oro"] #msg.err{background:#2b1111;color:#f0a8a8}
+html[data-style="oro"] .sponsor{background:#1a1409;border-color:#c9a227}html[data-style="oro"] .sponsor .adlabel{color:#e5c76b}
+html[data-style="oro"] .sponsoredCentre{background:#1a1409;border-left-color:#c9a227}
+html[data-style="oro"] .req,html[data-style="oro"] .match,html[data-style="oro"] .weekDay{border-color:rgba(201,162,39,.28)}
+html[data-style="oro"] .weekDay,html[data-style="oro"] .chat,html[data-style="oro"] .notif{background:#17130d}
+html[data-style="oro"] .notif{border-left-color:#c9a227}html[data-style="oro"] .notif.unread{background:#211a0d}
+html[data-style="oro"] .calDay{background:#17130d;color:#f3ead8;border-color:#3d3016;border-radius:4px}
+html[data-style="oro"] .calDay:hover{background:#241c0f}html[data-style="oro"] .calDay.unavailable{background:#0d0b08;opacity:.5}
+html[data-style="oro"] .calDay.selected{background:#2a2110;box-shadow:0 0 0 2px #c9a227}
+html[data-style="oro"] .slotBtn{background:#241c0f;color:#ecd28a;border:1px solid rgba(201,162,39,.45)}
+html[data-style="oro"] .slotBtn.selected{background:linear-gradient(135deg,#ecd28a,#c9a227);color:#1a1205}
+html[data-style="oro"] .slotBtn:disabled{background:#171512;color:#8b8171;border-color:#332d24}
+html[data-style="oro"] .spots,html[data-style="oro"] .score{color:#ecd28a}
+html[data-style="oro"] .sportBtn{border-radius:4px;border:1px solid rgba(229,199,107,.55);box-shadow:0 16px 36px rgba(0,0,0,.55)}
+html[data-style="oro"] .sportBtn:after{background:linear-gradient(180deg,rgba(5,4,3,.18),rgba(5,4,3,.82) 82%)}
+html[data-style="oro"] .sportBtn .icon{background:rgba(10,8,5,.82);color:#ecd28a;border:1px solid rgba(229,199,107,.7);border-radius:50%}
+html[data-style="oro"] .sportBtn .name{font-family:Georgia,"Times New Roman",serif;letter-spacing:.04em;color:#f7ecd2}
+html[data-style="oro"] .sportBtn.selected{box-shadow:0 0 0 2px #080706,0 0 0 4px #e5c76b}
+html[data-style="oro"] #eventsHeader{border:1px solid rgba(229,199,107,.55);border-radius:6px}
+html[data-style="oro"] #eventsHeader:after{background:linear-gradient(90deg,rgba(5,4,3,.82),rgba(5,4,3,.34))}
+html[data-style="oro"] #eventsHeader h2{font-family:Georgia,"Times New Roman",serif;color:#f7ecd2}
+html[data-style="oro"] #eventsHeader button.secondary{background:rgba(10,8,5,.78);color:#ecd28a}
+html[data-style="oro"] .topSport{border-color:#c9a227}
+
 </style>
 <script>
 (function(){try{var q=new URLSearchParams(location.search).get("style");
-var ok=["nero","chiaro","blu"];var v=ok.indexOf(q)>=0?q:(localStorage.getItem("sport-style")||"");
-if(ok.indexOf(v)>=0){document.documentElement.dataset.style=v;localStorage.setItem("sport-style",v);}
-else if(q==="attuale"){localStorage.removeItem("sport-style");}
+var ok=["oro","attuale","nero","chiaro","blu"];
+var saved=localStorage.getItem("sport-style-v2");
+var v=ok.indexOf(q)>=0?q:(ok.indexOf(saved)>=0?saved:"oro");
+if(v!=="attuale")document.documentElement.dataset.style=v;
+localStorage.setItem("sport-style-v2",v);
 document.addEventListener("DOMContentLoaded",function(){
 document.querySelectorAll(".styleSwitch a[data-style-link]").forEach(function(a){
-if(a.dataset.styleLink===(document.documentElement.dataset.style||"attuale"))a.setAttribute("aria-current","true");});});
-}catch(e){}})();
+if(a.dataset.styleLink===v)a.setAttribute("aria-current","true");});});
+}catch(e){document.documentElement.dataset.style="oro";}})();
 </script>
 </head>
 <body>
-<header><h1>Sport</h1><p>Organizza partite di qualsiasi sport: l'organizzatore decide i posti e accetta le richieste.</p><nav class="styleSwitch" aria-label="Anteprima stili"><span>Stile</span><a data-style-link="attuale" href="?style=attuale">Attuale</a><a data-style-link="nero" href="?style=nero">Nero Premium</a><a data-style-link="chiaro" href="?style=chiaro">Bianco Minimal</a><a data-style-link="blu" href="?style=blu">Blu Notte</a><a href="stili.html">Confronta gli stili</a></nav></header>
+<header><h1>Sport</h1><p>Organizza partite di qualsiasi sport: l'organizzatore decide i posti e accetta le richieste.</p><nav class="styleSwitch" aria-label="Stili app"><span>Stile</span><a data-style-link="oro" href="?style=oro">01 Nero Oro</a><a data-style-link="attuale" href="?style=attuale">Attuale</a><a data-style-link="nero" href="?style=nero">Nero Premium</a><a data-style-link="chiaro" href="?style=chiaro">Bianco Minimal</a><a data-style-link="blu" href="?style=blu">Blu Notte</a><a href="stili.html">Confronta gli stili</a></nav></header>
 <main>
 <div class="card topSport" id="sportTop">
 <h2>Scegli lo sport</h2>
