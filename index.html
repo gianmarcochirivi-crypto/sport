@@ -180,6 +180,34 @@ html[data-style="oro"] #eventsHeader h2{font-family:Georgia,"Times New Roman",se
 html[data-style="oro"] #eventsHeader button.secondary{background:rgba(10,8,5,.78);color:#ecd28a}
 html[data-style="oro"] .topSport{border-color:#c9a227}
 
+/* 01 mockup: hero editoriale + lista verticale sport (solo stile oro) */
+.chev{display:none}
+html[data-style="oro"] #sportTop{width:min(560px,100%);margin:0 auto 18px;background:transparent;border:0;box-shadow:none;padding:8px 2px 0}
+html[data-style="oro"] #sportTop h2{font-size:30px;margin:0 0 8px;color:#f7ecd2}
+html[data-style="oro"] #sportTop h2:after{content:"";display:block;width:54px;height:1px;background:#c9a227;margin-top:10px}
+html[data-style="oro"] #sportTop>p{font-size:14px;line-height:1.55;margin:0 0 22px;color:#b9a888}
+html[data-style="oro"] .sportGrid{display:flex;flex-direction:column;gap:0}
+html[data-style="oro"] .sportBtn{width:100%;min-height:68px;padding:10px 8px;display:flex;align-items:center;gap:16px;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(201,162,39,.20);border-radius:0;box-shadow:none;text-transform:none;letter-spacing:0;overflow:visible}
+html[data-style="oro"] .sportBtn:before{position:static;inset:auto;z-index:auto;flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:var(--art);background-size:cover;border:1px solid rgba(229,199,107,.45)}
+html[data-style="oro"] .sportBtn:after{display:none}
+html[data-style="oro"] .sportBtn .icon{position:absolute;left:20px;width:24px;height:24px;margin:0;background:transparent;border:0;box-shadow:none;font-size:17px;filter:drop-shadow(0 1px 3px #000)}
+html[data-style="oro"] .sportBtn .name{font-size:18px;color:#f3ead8}
+html[data-style="oro"] .sportBtn .counts{margin-left:auto;text-align:right;font-size:11px;line-height:1.45;color:#a9956e;text-shadow:none;max-width:150px}
+html[data-style="oro"] .sportBtn .chev{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;color:#c9a227;font-size:24px;font-family:Georgia,serif}
+html[data-style="oro"] .sportBtn:hover{background:rgba(201,162,39,.06);filter:none}
+html[data-style="oro"] .sportBtn.selected{border:1px solid #c9a227;border-radius:8px;background:rgba(201,162,39,.07);box-shadow:none;padding-left:8px;padding-right:8px}
+html[data-style="oro"] .sportBtn.selected .chev{background:linear-gradient(135deg,#ecd28a,#b8860b);color:#171106;border-radius:50%;font-size:16px;font-weight:700}
+/* Prima voce = grande carta editoriale come nel mockup 01 */
+html[data-style="oro"] .sportBtn:first-child{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:16px;min-height:340px;margin-bottom:22px;padding:26px;border:1px solid rgba(229,199,107,.55);border-radius:10px;overflow:hidden;align-items:flex-end;box-shadow:0 24px 54px rgba(0,0,0,.6)}
+html[data-style="oro"] .sportBtn:first-child:before{position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:0;background:var(--art);background-size:cover}
+html[data-style="oro"] .sportBtn:first-child:after{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,3,.04) 35%,rgba(5,4,3,.88) 100%)}
+html[data-style="oro"] .sportBtn:first-child .icon{left:26px;bottom:118px;width:44px;height:44px;font-size:26px;background:rgba(8,6,4,.72);border:1px solid rgba(229,199,107,.75);border-radius:50%;z-index:1}
+html[data-style="oro"] .sportBtn:first-child .name{position:relative;z-index:1;font-size:34px;line-height:1.05;max-width:75%}
+html[data-style="oro"] .sportBtn:first-child .counts{position:relative;z-index:1;margin-left:0;max-width:none;text-align:left;color:#e6d5aa;font-size:13px}
+html[data-style="oro"] .sportBtn:first-child .chev{grid-column:2;grid-row:1/3;align-self:end;position:relative;z-index:1;margin-left:auto;width:42px;height:42px;flex-basis:42px;border:1px solid rgba(229,199,107,.8);border-radius:50%;background:rgba(8,6,4,.55)}
+html[data-style="oro"] .sportBtn:first-child.selected{box-shadow:0 0 0 2px #080706,0 0 0 4px #e5c76b}
+@media(max-width:520px){html[data-style="oro"] .sportBtn:first-child{min-height:300px;padding:22px}html[data-style="oro"] .sportBtn:first-child .name{font-size:30px}html[data-style="oro"] .sportBtn .counts{max-width:112px}}
+
 </style>
 <script>
 (function(){try{var q=new URLSearchParams(location.search).get("style");
@@ -439,7 +467,7 @@ function renderSportHub(){
   const pend=ms.reduce((n,m)=>n+m.requests.filter(r=>r.status==="in attesa"||r.status==="lista d'attesa").length,0);
   return `<button type="button" class="sportBtn ${sportTheme(sp)} ${sp===selectedSport?"selected":""}" data-sport="${esc(sp)}" aria-pressed="${sp===selectedSport}">
   <span class="icon">${SPORT_ICONS[sp]||"🏅"}</span><span class="name">${esc(sp)}</span>
-  <span class="counts">${ms.length} ${ms.length===1?"partita":"partite"} · ${free} posti liberi · ${pend} richieste in attesa</span></button>`}).join("");
+  <span class="counts">${ms.length} ${ms.length===1?"partita":"partite"} · ${free} posti liberi · ${pend} richieste in attesa</span><span class="chev" aria-hidden="true">${sp===selectedSport?"✓":"›"}</span></button>`}).join("");
  document.querySelectorAll("[data-sport]").forEach(b=>b.onclick=()=>selectSport(b.dataset.sport));
  const inSport=view!=="sports"&&!!selectedSport;
  $("eventsHeader").className="card "+sportTheme(selectedSport)+(inSport?"":" hidden");document.body.className=inSport?sportTheme(selectedSport):"";
