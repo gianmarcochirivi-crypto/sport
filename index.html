@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:linear-gradient(135deg,#0d5c2d,#1a9e4b);color:#fff;padding:28px 18px}header h1{margin:0;font-size:34px}header p{margin:6px 0 0;opacity:.92}
 main{max-width:1120px;margin:0 auto;padding:18px;display:flex;flex-direction:column}
-#sportTop{order:1}#eventsHeader{order:2}#msg{order:3}#guide{order:4}#eventArea{order:5}#authCard{order:6}#notificationsCard{order:7}#myMatchesCard{order:8}#moderationCard{order:9}.demoNotice{order:10}
+#sportTop{order:1}#homeSponsor{order:2}#consentCard{order:3}#eventsHeader{order:4}#msg{order:3}#guide{order:4}#eventArea{order:5}#authCard{order:6}#notificationsCard{order:7}#myMatchesCard{order:8}#moderationCard{order:9}.demoNotice{order:10}
 #eventArea.single{grid-template-columns:1fr}.grid{display:grid;grid-template-columns:380px 1fr;gap:18px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
 h2{margin:0 0 12px}h3{margin:14px 0 8px}label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #b9c6bb;border-radius:10px;font:inherit;background:#fff}
@@ -30,7 +30,7 @@ ul{padding-left:20px}.req{border:1px solid var(--line);border-radius:12px;paddin
 .topSport{border:2px solid var(--green)} .pill{display:inline-block;background:#eef6ef;border-radius:999px;padding:4px 10px;margin:2px;font-weight:700}
 .notif{border-left:4px solid var(--green);padding:8px 10px;margin:8px 0;background:#f7fbf7}.notif.unread{background:#e8f7ec}
 select.smallSel{width:auto;padding:6px}.chat{background:#f7fbf7;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
-.score{font-weight:800;color:var(--green2)} .guide{background:#eef6ff;border:1px solid #bcd3ff;border-radius:12px;padding:12px;margin-bottom:18px}
+.score{font-weight:800;color:var(--green2)} .sponsor{border:2px dashed #e0a800;background:#fffbe8;border-radius:14px;padding:14px;margin:12px 0}.sponsor .adlabel{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a5200}.sponsor h3{margin:4px 0}.sponsoredCentre{border-left:5px solid #e0a800;background:#fffbe8;padding:10px 12px;border-radius:10px;margin:8px 0} .guide{background:#eef6ff;border:1px solid #bcd3ff;border-radius:12px;padding:12px;margin-bottom:18px}
 </style>
 </head>
 <body>
@@ -41,6 +41,8 @@ select.smallSel{width:auto;padding:6px}.chat{background:#f7fbf7;border:1px solid
 <p class="muted">Prima cosa: scegli lo sport. Si apre la pagina degli eventi già creati di quello sport, dove puoi vedere e partecipare. La creazione è separata, dopo.</p>
 <div id="sportHub" class="sportGrid"></div>
 </div>
+<div class="card" id="homeSponsor"><h2>📣 Sponsor locali</h2><div id="homeSponsorSlot"></div></div>
+<div class="card" id="consentCard"><h2>🔐 Privacy e pubblicità (demo)</h2><p class="muted" id="consentText">Placeholder consenso: in questa demo non c'è nessuna rete pubblicitaria reale (niente AdSense), nessuno sponsor vero e nessun tracciamento esterno. I click sugli sponsor di prova sono contati solo in questo browser.</p><div class="actions"><button type="button" class="small" id="consentYes">Accetto sponsor per sport/zona (demo)</button><button type="button" class="small secondary" id="consentNo">Solo sponsor generici</button></div></div>
 <div class="card hidden" id="eventsHeader">
 <div class="actions" style="margin:0 0 10px"><button type="button" class="secondary" id="backSportsBtn">← Torna alla selezione sport</button></div>
 <h2 id="eventsPageTitle">Eventi</h2>
@@ -66,6 +68,16 @@ select.smallSel{width:auto;padding:6px}.chat{background:#f7fbf7;border:1px solid
 <div class="card hidden" id="notificationsCard"><h2>🔔 Notifiche in-app <span id="notifCount" class="badge"></span></h2><div id="notifications"><p class="muted">Accedi per vedere le notifiche.</p></div><div class="actions"><button id="readNotifBtn" type="button" class="secondary small">Segna tutte lette</button></div></div>
 <div class="card hidden" id="myMatchesCard"><h2>📋 Le mie partite</h2><div id="myMatches"><p class="muted">Accedi per vedere partite create e richieste inviate.</p></div></div>
 <div class="card" id="moderationCard"><h2>🛡️ Moderazione e blocchi</h2><div id="moderation"><p class="muted">Accedi per segnalazioni e utenti bloccati.</p></div></div>
+<div class="card hidden" id="sponsorAdminCard"><h2>📣 Admin sponsor (demo)</h2><p class="muted">Solo moderatore demo (moderatore@prova.it / prova123). Aggiungi, attiva/disattiva sponsor locali di prova e vedi i click contati in questo browser. Nessuna rete pubblicitaria reale, nessuna spesa.</p>
+<div class="row"><div><label for="spName">Nome sponsor *</label><input id="spName" placeholder="Es. Negozio Sport Triggiano (prova)"></div>
+<div><label for="spHeadline">Testo banner *</label><input id="spHeadline" placeholder="Es. Scarpe calcetto -20% questa settimana"></div></div>
+<div class="row"><div><label for="spSport">Sport</label><select id="spSport"></select></div>
+<div><label for="spZone">Zona</label><select id="spZone"></select></div></div>
+<div class="row"><div><label for="spSlot">Dove mostrarlo</label><select id="spSlot"><option value="home">Home selezione sport</option><option value="eventi">Pagina eventi</option><option value="centro">Centro sponsorizzato</option></select></div>
+<div><label for="spUrl">Link sponsor (demo)</label><input id="spUrl" placeholder="https://example.com"></div></div>
+<label style="font-weight:500"><input type="checkbox" id="spCentre" style="width:auto"> È un centro sportivo sponsorizzato (mostra etichetta)</label>
+<div class="actions"><button type="button" id="addSponsorBtn">Aggiungi sponsor demo</button></div>
+<div id="sponsorAdminList"></div></div>
 
 <div class="grid hidden" id="eventArea">
 <section id="createSection" class="hidden">
@@ -96,6 +108,7 @@ select.smallSel{width:auto;padding:6px}.chat{background:#f7fbf7;border:1px solid
 <div class="card"><h2>Dati di prova</h2><p class="muted">Ripristina le partite di esempio cancellando quelle salvate in questo browser.</p><button id="resetBtn" class="secondary" type="button">Ripristina esempi</button></div>
 </section>
 <section id="eventsSection">
+<div class="card"><h2>📣 Sponsor di questo sport/zona</h2><div id="eventSponsorSlot"></div><div id="sponsoredCentres"></div></div>
 <div class="card">
 <h2 id="matchesTitle">🏟️ Partite disponibili</h2>
 <div class="toolbar"><input id="search" placeholder="Cerca luogo, centro o organizzatore in questo sport" aria-label="Cerca partite"></div>
@@ -152,7 +165,12 @@ function seedUsers(){return [
 {name:"Sara (prova)",email:"sara@prova.it",pass:hash("prova123"),role:"organizzatore"},
 {name:"Marco (prova)",email:"marco@prova.it",pass:hash("prova123"),role:"partecipante"},
 {name:"Moderatore (prova)",email:"moderatore@prova.it",pass:hash("prova123"),role:"moderatore"}]}
-function seed(){return {users:seedUsers(),session:"",notifications:[],reports:[],blocks:[],ratings:[],orgRatings:[],matches:[
+function seedSponsors(){return [
+{id:"sp1",name:"Negozio Sport Triggiano (prova)",headline:"Scarpe da calcetto e divise per la tua partita",cta:"Scopri l'offerta",url:"https://example.com",sport:"Calcio a 5",zone:"Triggiano",slot:"eventi",centre:false,active:true,clicks:0},
+{id:"sp2",name:"Circolo Padel Bari Murat (prova)",headline:"Campi padel serali: prenota il campo per la prossima partita",cta:"Vedi il centro",url:"https://example.com",sport:"Padel",zone:"Bari centro/Murat",slot:"centro",centre:true,active:true,clicks:0},
+{id:"sp3",name:"Fisioterapia & Sport Bari (prova)",headline:"Recupero infortuni per sportivi amatoriali",cta:"Prenota una valutazione",url:"https://example.com",sport:"Tutti",zone:"Tutte",slot:"home",centre:false,active:true,clicks:0},
+{id:"sp4",name:"Centro Sportivo Comunale Triggiano (prova)",headline:"Campi calcio a 5, basket e pallavolo in zona",cta:"Vedi il centro",url:"https://example.com",sport:"Tutti",zone:"Triggiano",slot:"centro",centre:true,active:true,clicks:0}]}
+function seed(){return {users:seedUsers(),session:"",notifications:[],reports:[],blocks:[],ratings:[],orgRatings:[],sponsors:seedSponsors(),adConsent:null,matches:[
 {id:"m1",organizer:"Gianmarco (prova)",organizerEmail:"gianmarco@prova.it",sport:"Calcio a 5",title:"Calcetto del giovedì",place:"Via dello Sport, Triggiano BA",zone:"Triggiano",centre:"Centro Sportivo Comunale Triggiano (prova)",mode:"fissa",when:future(3,20),day:"",fascia:"",max:10,level:"Tutti",quota:5,status:"pubblicata",notes:"Portare maglia chiara e scura.",chat:[],requests:[
 {id:"r1",name:"Luca (prova)",email:"luca@prova.it",availType:"oraria",from:"19:30",to:"21:30",day:"",fascia:"",msg:"",status:"accettata",paid:false,team:"",position:""},
 {id:"r2",name:"Marco (prova)",email:"marco@prova.it",availType:"giornaliera",from:"",to:"",day:future(3,0).slice(0,10),fascia:"Sera",msg:"Confermo in giornata",status:"in attesa",paid:false,team:"",position:""}]},
@@ -162,6 +180,8 @@ function seed(){return {users:seedUsers(),session:"",notifications:[],reports:[]
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){state=seed()}
 if(!state.users)state=seed();
+if(!Array.isArray(state.sponsors))state.sponsors=seedSponsors();
+if(!("adConsent" in state))state.adConsent=null;
 let selectedId=state.matches[0]?.id||"", selectedSport="", view="sports";
 const SPORT_ICONS={"Calcio a 5":"⚽","Calcio":"⚽","Basket":"🏀","Pallavolo":"🏐","Tennis":"🎾","Padel":"🎾","Beach volley":"🏖️","Corsa":"🏃","Ciclismo":"🚴","Altro":"🏅"};
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
@@ -185,6 +205,42 @@ function scoreText(email){const s=scoreFor(email);if(!s)return "Punteggio: nessu
 function orgScoreText(email){const rs=state.orgRatings.filter(r=>r.organizerEmail===email);if(!rs.length)return "Organizzatore: nessuna valutazione";
  return "Organizzatore: "+(Math.round(rs.reduce((n,r)=>n+r.voto,0)/rs.length*10)/10)+"/5 ("+rs.length+" valutazioni)"}
 function sportList(){return [...new Set([...Object.keys(SPORT_ICONS).filter(x=>x!=="Altro"),...state.matches.filter(visible).map(m=>m.sport)])]}
+function sponsorMatches(sp,slot){
+ if(!sp.active||sp.slot!==slot)return false;
+ const targeted=state.adConsent===true;
+ if(!targeted)return sp.sport==="Tutti"&&sp.zone==="Tutte";
+ const zone=$("filterZone")?.value||$("myZone")?.value||"";
+ if(sp.sport!=="Tutti"&&selectedSport&&sp.sport!==selectedSport)return false;
+ if(sp.zone!=="Tutte"&&zone&&sp.zone!==zone)return false;
+ return true}
+function sponsorHtml(sp){return `<div class="sponsor" data-sponsor="${sp.id}"><span class="adlabel">${sp.centre?"Centro sponsorizzato":"Pubblicità · Sponsor locale"} (demo)</span>
+ <h3>${esc(sp.name)}</h3><p>${esc(sp.headline)}</p><p class="muted">${esc(sp.sport)} · ${esc(sp.zone)} · click demo in questo browser: ${sp.clicks||0}</p>
+ <div class="actions"><button type="button" class="small" data-sponsor-click="${sp.id}">${esc(sp.cta||"Scopri")}</button></div></div>`}
+function renderSponsors(){
+ const home=state.sponsors.filter(sp=>sponsorMatches(sp,"home"));
+ $("homeSponsorSlot").innerHTML=home.length?home.map(sponsorHtml).join(""):"<p class='muted'>Nessuno sponsor attivo per questo slot.</p>";
+ const ev=state.sponsors.filter(sp=>sponsorMatches(sp,"eventi"));
+ $("eventSponsorSlot").innerHTML=ev.length?ev.map(sponsorHtml).join(""):"<p class='muted'>Nessuno sponsor attivo per "+esc(selectedSport||"questo sport")+"/zona selezionata.</p>";
+ const centres=state.sponsors.filter(sp=>sponsorMatches(sp,"centro"));
+ $("sponsoredCentres").innerHTML=centres.length?("<h3>Centri sponsorizzati</h3>"+centres.map(sp=>`<div class="sponsoredCentre"><span class="badge wait">Centro sponsorizzato</span> <strong>${esc(sp.name)}</strong><br>${esc(sp.headline)}<br><span class="muted">${esc(sp.sport)} · ${esc(sp.zone)} · click demo: ${sp.clicks||0}</span><div class="actions"><button type="button" class="small secondary" data-sponsor-click="${sp.id}">${esc(sp.cta||"Vedi il centro")}</button></div></div>`).join("")):"";
+ $("consentText").textContent=state.adConsent===true?"Consenso demo attivo: sponsor mostrati in base a sport e zona scelti nell'app. Nessuna rete reale, nessun tracciamento esterno, click solo in questo browser."
+  :state.adConsent===false?"Consenso demo rifiutato: vedi solo sponsor generici, senza targeting per sport/zona. Nessuna rete reale, nessun tracciamento esterno."
+  :"Placeholder consenso: in questa demo non c'è nessuna rete pubblicitaria reale (niente AdSense), nessuno sponsor vero e nessun tracciamento esterno. Scegli se vedere sponsor per sport/zona oppure solo generici. I click sono contati solo in questo browser.";
+ const u=me(),isAdmin=u&&u.role==="moderatore";
+ $("sponsorAdminCard").classList.toggle("hidden",!isAdmin);
+ if(isAdmin){$("sponsorAdminList").innerHTML="<h3>Sponsor configurati ("+state.sponsors.length+")</h3>"+state.sponsors.map(sp=>`<div class="req"><strong>${esc(sp.name)}</strong> <span class="badge ${sp.active?"":"full"}">${sp.active?"attivo":"disattivato"}</span>${sp.centre?' <span class="badge wait">Centro sponsorizzato</span>':""}<br><span class="muted">${esc(sp.headline)} · slot ${esc(sp.slot)} · ${esc(sp.sport)} · ${esc(sp.zone)} · click locali ${sp.clicks||0}</span>
+ <div class="actions"><button type="button" class="small secondary" data-sponsor-toggle="${sp.id}">${sp.active?"Disattiva":"Attiva"}</button><button type="button" class="small secondary" data-sponsor-reset="${sp.id}">Azzera click</button><button type="button" class="small danger" data-sponsor-delete="${sp.id}">Elimina</button></div></div>`).join("")}
+ bindSponsorActions();
+}
+function bindSponsorActions(){
+ document.querySelectorAll("[data-sponsor-click]").forEach(b=>{if(b.dataset.bound)return;b.dataset.bound=1;b.onclick=()=>{
+  const sp=state.sponsors.find(x=>x.id===b.dataset.sponsorClick);if(!sp)return;sp.clicks=(sp.clicks||0)+1;save();renderSponsors();
+  show("Click sponsor demo contato in questo browser: "+sp.name+" ("+sp.clicks+" click). Nessun tracciamento esterno.");
+  if(/^https?:\/\//i.test(sp.url||""))window.open(sp.url,"_blank","noopener")}});
+ document.querySelectorAll("[data-sponsor-toggle]").forEach(b=>{if(b.dataset.bound)return;b.dataset.bound=1;b.onclick=()=>{const sp=state.sponsors.find(x=>x.id===b.dataset.sponsorToggle);sp.active=!sp.active;save();render();show("Sponsor "+sp.name+(sp.active?" attivato.":" disattivato: non viene più mostrato."))}});
+ document.querySelectorAll("[data-sponsor-reset]").forEach(b=>{if(b.dataset.bound)return;b.dataset.bound=1;b.onclick=()=>{const sp=state.sponsors.find(x=>x.id===b.dataset.sponsorReset);sp.clicks=0;save();render();show("Click azzerati per "+sp.name+".")}});
+ document.querySelectorAll("[data-sponsor-delete]").forEach(b=>{if(b.dataset.bound)return;b.dataset.bound=1;b.onclick=()=>{const sp=state.sponsors.find(x=>x.id===b.dataset.sponsorDelete);state.sponsors=state.sponsors.filter(x=>x.id!==sp.id);save();render();show("Sponsor demo eliminato: "+sp.name+".")}});
+}
 function renderSportHub(){
  $("sportHub").innerHTML=sportList().map(sp=>{
   const ms=state.matches.filter(m=>visible(m)&&m.sport===sp&&m.status!=="annullata");
@@ -209,6 +265,8 @@ function renderSportHub(){
  $("notificationsCard").classList.toggle("hidden",view!=="events");
  $("authCard").classList.toggle("hidden",view==="sports");
  $("moderationCard").classList.toggle("hidden",view!=="events");
+ $("homeSponsor").classList.toggle("hidden",view!=="sports");
+ if(view!=="events")$("sponsorAdminCard").classList.add("hidden");
 }
 function selectSport(sp){selectedSport=sp;view="events";
  if([...$("sport").options].some(o=>o.value===sp||o.text===sp)){$("sport").value=sp;fillCentres()}
@@ -254,7 +312,7 @@ function renderModeration(){const u=me();if(!u){$("moderation").innerHTML="<p cl
  bindActions();
 }
 function render(){
- renderAuth();renderSportHub();renderMy();renderModeration();
+ renderAuth();renderSportHub();renderMy();renderModeration();renderSponsors();
  $("matchesTitle").textContent=selectedSport?("🏟️ Partite di "+selectedSport):"🏟️ Partite disponibili";
  const q=$("search").value.trim().toLowerCase(),z=$("filterZone").value,my=$("myZone").value,u=me();
  let list=!selectedSport?[]:state.matches.filter(m=>visible(m)&&m.sport===selectedSport&&(!z||m.zone===z)&&(!q||(m.title+" "+m.place+" "+(m.zone||"")+" "+(m.centre||"")+" "+m.organizer).toLowerCase().includes(q)));
@@ -398,15 +456,25 @@ $("joinBtn").onclick=()=>{const u=me(),m=state.matches.find(x=>x.id===selectedId
  show(r.status==="lista d'attesa"?("Partita piena: sei in lista d'attesa. L'organizzatore potrà accettarti se si libera un posto.")
  :("Richiesta inviata a "+m.organizer+": resta in attesa finché l'organizzatore non la accetta."))};
 $("resetBtn").onclick=()=>{if(!confirm("Ripristinare esempi e account demo? I dati salvati in questo browser verranno cancellati."))return;state=seed();selectedId=state.matches[0].id;selectedSport="";view="sports";save();render();show("Esempi ripristinati.")};
-function fillZones(){const opts=Object.keys(ZONES).map(z=>`<option>${esc(z)}</option>`).join("");$("zone").innerHTML=opts;$("myZone").innerHTML='<option value="">Non indicata</option>'+opts;$("filterZone").innerHTML='<option value="">Tutte le zone</option>'+opts}
+function fillZones(){const opts=Object.keys(ZONES).map(z=>`<option>${esc(z)}</option>`).join("");$("zone").innerHTML=opts;$("myZone").innerHTML='<option value="">Non indicata</option>'+opts;$("filterZone").innerHTML='<option value="">Tutte le zone</option>'+opts;
+ $("spZone").innerHTML='<option>Tutte</option>'+opts;$("spSport").innerHTML='<option>Tutti</option>'+Object.keys(SPORT_ICONS).filter(x=>x!=="Altro").map(x=>`<option>${esc(x)}</option>`).join("")}
 function fillCentres(){const sport=$("sport").value;const list=CENTRES.filter(c=>c.sports.includes(sport));const others=CENTRES.filter(c=>!c.sports.includes(sport));
  $("centre").innerHTML='<option value="">— Luogo libero / altro —</option>'+(list.length?'<optgroup label="Consigliati per '+esc(sport)+'">'+list.map(c=>`<option>${esc(c.name)}</option>`).join("")+"</optgroup>":"")+'<optgroup label="Altri centri">'+others.map(c=>`<option>${esc(c.name)}</option>`).join("")+"</optgroup>"}
 $("sport").onchange=fillCentres;
-$("centre").onchange=()=>{const c=CENTRES.find(x=>x.name===$("centre").value);if(c){$("zone").value=c.zone;$("place").value=c.address;$("centreInfo").innerHTML='Sport in questo centro: '+esc(c.sports.join(", "))+' · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.name+" "+c.address)+'">Apri in Google Maps</a>'}else $("centreInfo").textContent=""};
+$("centre").onchange=()=>{const c=CENTRES.find(x=>x.name===$("centre").value);if(c){$("zone").value=c.zone;$("place").value=c.address;const sponsored=state.sponsors.some(sp=>sp.active&&sp.centre&&sp.name===c.name);$("centreInfo").innerHTML=(sponsored?'<span class="badge wait">Centro sponsorizzato</span> ':'')+'Sport in questo centro: '+esc(c.sports.join(", "))+' · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.name+" "+c.address)+'">Apri in Google Maps</a>'}else $("centreInfo").textContent=""};
 $("filterZone").onchange=render;$("myZone").onchange=render;$("sortDist").onchange=render;
 $("backSportsBtn").onclick=()=>{view="sports";selectedSport="";render();window.scrollTo&&window.scrollTo({top:0,behavior:"smooth"})};
 $("openCreateBtn").onclick=()=>{view="create";render();window.scrollTo&&window.scrollTo({top:0,behavior:"smooth"})};
 $("backEventsBtn").onclick=()=>{view="events";render();window.scrollTo&&window.scrollTo({top:0,behavior:"smooth"})};
+$("consentYes").onclick=()=>{state.adConsent=true;save();render();show("Consenso demo salvato: sponsor per sport/zona. Nessuna rete pubblicitaria reale.")};
+$("consentNo").onclick=()=>{state.adConsent=false;save();render();show("Consenso demo rifiutato: solo sponsor generici, niente targeting sport/zona.")};
+$("addSponsorBtn").onclick=()=>{const u=me();if(!u||u.role!=="moderatore"){show("Solo l'admin demo (moderatore) può aggiungere sponsor.",false);return}
+ const name=$("spName").value.trim(),headline=$("spHeadline").value.trim(),url=$("spUrl").value.trim()||"https://example.com";
+ const missing=[];if(!name)missing.push("nome sponsor");if(!headline)missing.push("testo banner");if(!/^https?:\/\//i.test(url))missing.push("link sponsor valido (https://...)");
+ if(missing.length){show("Manca o non va bene: "+missing.join(", ")+".",false);return}
+ const slot=$("spCentre").checked?"centro":$("spSlot").value;
+ state.sponsors.unshift({id:uid(),name,headline,cta:slot==="centro"?"Vedi il centro":"Scopri l'offerta",url,sport:$("spSport").value,zone:$("spZone").value,slot,centre:$("spCentre").checked||slot==="centro",active:true,clicks:0});
+ $("spName").value="";$("spHeadline").value="";save();render();show("Sponsor demo aggiunto e attivo: "+name+" (slot "+slot+").")};
 fillZones();fillCentres();save();render();
 
 </script>

@@ -59,3 +59,11 @@ Da valutare solo con sì di Gianmarco dopo costi aggiornati verificati sui listi
 - Notifiche solo in-app demo; moderazione base segnala/blocca; quota solo promemoria pagato/non pagato.
 
 - Prima della selezione sport non mostrare disponibilità/partite/richieste né creazione evento. Scegliendo uno sport si apre la pagina/vista degli eventi già creati di quello sport, per vedere e partecipare, non la creazione. La creazione è separata con pulsante secondario; pulsanti per tornare agli eventi e alla selezione sport.
+
+## Pubblicità/sponsor demo
+- Slot: home selezione sport, pagina eventi dello sport scelto, centri sponsorizzati.
+- Sponsor locali demo con nome, testo, link, sport (o Tutti), zona (o Tutte), slot, attivo/disattivo, click locali.
+- Targeting sport/zona solo con consenso demo accettato; rifiuto/nessuna scelta = solo sponsor generici.
+- Centri sponsorizzati sempre etichettati «Centro sponsorizzato», mai presentati come consigliati neutrali.
+- Admin demo solo moderatore: aggiunge sponsor, attiva/disattiva, azzera click, elimina. Validazione nome/testo/link https.
+- Click contati solo in localStorage; nessun AdSense/rete reale/tracciamento/spesa. Sponsor veri = fase successiva con contratti, informativa privacy, consenso vero e costi approvati.

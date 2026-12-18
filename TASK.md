@@ -99,3 +99,4 @@ Residui server (da approvare con costi prima): dati condivisi tra telefoni, logi
 
 - 2026-12-18: ordine schermata corretto su richiesta Gianmarco: sport prima di tutto/sopra creazione evento; sezioni partite/disponibilità/richieste nascoste prima della scelta e aperte solo per lo sport selezionato.
 - 2026-12-18: selezione sport apre pagina/vista eventi già creati di quello sport per vedere/partecipare, non la creazione; creazione separata con pulsante secondario, con ritorno a eventi e a selezione sport.
+- 2026-12-18: sistema pubblicità/sponsor demo implementato su main su richiesta Gianmarco: slot home/eventi, sponsor locali per sport/zona con consenso placeholder, centri sponsorizzati etichettati, click locali, admin demo moderatore aggiungi/attiva/disattiva. Nessun AdSense/rete reale/spesa. Sponsor veri, contratti centri, privacy/consenso veri e pagamenti sponsor restano da approvare con costi prima.
