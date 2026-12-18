@@ -21,3 +21,53 @@ https://gianmarcochirivi-crypto.github.io/sport/
 4. Calendario personale e promemoria partita.
 - 2026-12-18: selezione per sport con conteggi; partite e richieste organizzatore divise per sport scelto, non tutte sulla stessa pagina.
 - 2026-12-18: aggiunte zone, centri sportivi demo per sport, filtro/ordinamento distanza indicativa e apertura Google Maps senza API key/spese. API Maps reali solo dopo approvazione con costi verificati.
+
+- Limite attuale: dati solo nel browser di ciascun telefono (localStorage), senza login/server. Le partite create da una persona non si vedono sul telefono di un'altra e le richieste non arrivano all'organizzatore su altro dispositivo. Il link va bene per provare l'interfaccia, non ancora per organizzare partite vere tra telefoni diversi.
+
+## Proposte consigliate — verifica 2026-12-18 (DA APPROVARE, NON ESEGUIRE)
+Stato: proposte consigliate da Muse, come per «Gestione AI azienda». **Non sono approvate e non vanno eseguite** finché Gianmarco non le approva una per una o in blocco. Limiti invariati: nessuna spesa/attivazione (server, Firebase, Supabase, API Maps, numeri, pagamenti) senza suo sì esplicito dopo costi di avvio/mantenimento dichiarati; solo dati di prova finché non c'è login vero e privacy a posto.
+
+Principio: **l'organizzatore decide e accetta; il partecipante chiede e dichiara disponibilità; nessuno entra automaticamente.** Oggi non ci sono utenti veri: chiunque apre la pagina può fare tutto e i dati restano sul suo telefono.
+
+### Ruoli consigliati
+| Area | Organizzatore | Partecipante | Ospite (senza login) |
+|---|---|---|---|
+| Vede partite per sport/zona | Sì | Sì | Sì, solo pubbliche |
+| Crea partita, numero massimo | Sì | Solo se diventa organizzatore | No |
+| Accetta/rifiuta richieste, lista attesa | Sì, solo proprie partite | No | No |
+| Invia richiesta con disponibilità oraria/giornaliera | Sì | Sì | No |
+| Vede nomi/telefoni accettati | Sì, solo propria partita | Solo se accettato e se organizzatore lo consente | No |
+| Modifica/annulla partita | Sì, con avviso agli accettati | No | No |
+| Lascia partita / cancella richiesta | Vede | Sì | No |
+| Segnala utente/partita, blocca | Sì | Sì | No |
+| Pagamenti quota campo | Decide quota, vede chi ha pagato | Paga la propria quota | No |
+
+### Priorità 0 — prima di usarla tra telefoni veri
+1. **Dati condivisi tra dispositivi.** Confronto da verificare sui listini attuali prima della scelta:
+   - **Firebase Spark (gratuito):** senza carta, database/Auth pronti, nessuna pausa per inattività; limiti gratuiti da verificare, contraente/privacy Google da dichiarare.
+   - **Supabase Free:** database Postgres/Auth pronti in Europa; progetto gratuito può andare in pausa dopo circa una settimana di inattività, da verificare.
+   - **Server piccolo Europa:** controllo totale, costo e manutenzione mensile a carico di Gianmarco.
+   Nessun account/attivazione finché Gianmarco non sceglie dopo i costi.
+2. **Login vero:** registrazione corta nome/email/password o accesso sicuro, un utente per persona, recupero password, uscita. Password mai salvate in chiaro e mai nel browser in localStorage.
+   - Variante solo demo, se approvata separatamente: registrazione/login dimostrativi in localStorage con avviso chiaro «Versione di prova, le password non sono protette. Non usare password vere», nome precompilato nelle richieste, pagina «Le mie partite», pannello organizzatore solo proprie partite. Non è sicurezza vera.
+3. **Permessi lato server:** richieste, telefoni e dati personali non devono arrivare al browser di chi non è organizzatore o accettato. Nascondere pulsanti non basta.
+4. **Sicurezza/privacy:** informativa privacy, consenso, cancellazione account/dati, esportazione dati, telefono visibile solo agli accettati, niente dati reali negli esempi/repository pubblica, protezione da spam/abusi (limiti richieste, verifica email).
+5. **Stati controllati:** Partita Bozza→Pubblicata→Piena→Confermata→Giocata/Annullata; Richiesta In attesa→Accettata/Rifiutata/Lista attesa→Ritirata. Annullamento/modifica orario-luogo avvisa accettati e lista attesa.
+
+### Priorità 1 — flusso reale
+6. **Notifiche:** nuova richiesta all'organizzatore, accettazione/rifiuto/lista attesa al partecipante, promemoria partita, annullamento/cambio luogo. Canale da scegliere con costi: notifiche web/app, email, WhatsApp solo con API ufficiali e approvazione costi.
+7. **Google Maps vera:** centri sportivi reali per sport/zona con Places, geocoding indirizzo, distanza/tempo viaggio con Routes, mappa incorporata. Serve API key protetta, fatturazione Google e costi verificati prima; finché non approvata restano link Maps pubblici senza spese.
+8. **Le mie partite e calendario:** partite create, richieste inviate con stato, aggiungi a calendario, promemoria, storico partite giocate.
+9. **Squadre e ruoli in campo:** formazione, ruoli/posizioni per sport, livello dichiarato, sostituzioni dalla lista attesa con conferma organizzatore.
+10. **Chat partita:** solo accettati, regole/moderazione, niente numeri esposti se non serve.
+
+### Priorità 2 — soldi, fiducia, qualità
+11. **Quota campo e pagamenti:** quota a persona, chi ha pagato, rimborsi se partita annullata, pagamenti online solo con servizio approvato e costi/commissioni dichiarati prima. Mai gestire carte direttamente nell'app.
+12. **Moderazione e reputazione:** segnalazioni, blocco utenti, organizzatore può escludere, storico presenze/no-show, recensioni solo dopo partita giocata.
+13. **Prove reali:** prova con amici su telefoni diversi (organizzatore crea, partecipante chiede da altro telefono, organizzatore accetta, notifiche, annullamento), non solo simulazioni. Annotare dove si bloccano.
+14. **Accessibilità/semplicità:** testi grandi, pochi passaggi, guida «cosa faccio adesso?» per organizzatore e partecipante.
+
+### Ordine intervento consigliato
+1 Scegliere dati condivisi/login (Firebase/Supabase/server, costi prima) → 2 login vero e permessi server → 3 privacy/sicurezza/stati → 4 notifiche → 5 Maps vera centri sportivi → 6 Le mie partite/calendario/squadre → 7 pagamenti quota → 8 moderazione/reputazione → 9 prova vera tra telefoni diversi e rifiniture.
+
+Residui noti: dati solo nel browser, nessun login, richieste non condivise tra dispositivi, centri sportivi demo, distanze indicative, nessuna notifica, nessun pagamento/moderazione.
